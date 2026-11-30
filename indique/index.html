@@ -129,7 +129,7 @@ function build(){
  $('wOutro').hidden=$('fProb').value!=='outro';
  const v=val();$('eNome').textContent='';$('eProb').textContent='';
  if(!v.n||!v.p){$('out').hidden=true;$('hint').hidden=false;return ''}
- const t='Oi, '+v.n+'! Quero te apresentar a Absolutos DataLab, parceira aqui do BNI. Eles criam automações e painéis para empresas do nosso porte, a partir das planilhas e notas que a gente já tem, e calculam o retorno antes de começar.\n\nLembrei de você quando comentou que '+v.p+(v.e?' na '+v.e:'')+'. Vale uma conversa de diagnóstico sem custo: absolutosdatalab.com/?origem=bni'+(v.eu?'\n\n'+v.eu:'');
+ const t='Oi, '+v.n+'! Quero te apresentar a Absolutos DataLab, parceira aqui do BNI. Eles criam automações e painéis para empresas como a sua, sob medida para a sua rotina, a partir das planilhas e notas que você já tem. E calculam o retorno do investimento antes de começar.\n\nLembrei de você quando comentou que '+v.p+(v.e?' na '+v.e:'')+'. Vale uma conversa de diagnóstico sem custo: absolutosdatalab.com/?origem=bni'+(v.eu?'\n\n'+v.eu:'');
  $('msg').textContent=t;$('out').hidden=false;$('hint').hidden=true;
  $('send').href='https://wa.me/?text='+encodeURIComponent(t);
  $('copy').textContent='Copiar mensagem para '+v.n;$('send').textContent='Enviar para '+v.n+' pelo WhatsApp';
