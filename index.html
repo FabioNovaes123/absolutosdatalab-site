@@ -84,7 +84,7 @@ header.top{position:sticky;top:0;z-index:30;background:rgba(13,21,48,.94);backdr
 .pdf:nth-child(1){top:0;transform:rotate(-4deg)}.pdf:nth-child(2){top:34px;left:6px;transform:rotate(3deg)}.pdf:nth-child(3){top:70px;left:2px}
 table.mini{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
 .mini th{font:500 10.5px/1 var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-s-e);text-align:left;padding:0 6px 8px;border-bottom:1px solid var(--linha-e)}
-.mini td{padding:7px 6px;border-bottom:1px solid var(--linha-e)}
+.mini td{padding:7px 6px;border-bottom:1px solid var(--linha-e);height:37px}
 .mini td:last-child,.mini th:last-child{text-align:right}
 .mini tr.new{animation:rowin .5s ease backwards}
 .mini td{white-space:nowrap}
@@ -195,9 +195,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--ambar);background:tr
 .step .p{width:24px;height:24px;border-radius:50%;border:2px solid var(--navy);background:var(--papel);transition:background .3s,border-color .3s}
 .step.on .p{background:var(--ambar);border-color:var(--ambar)}
 .lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}
+.step h3{overflow-wrap:anywhere}
 .lv .card h3 small{display:block;font:500 12px/1.3 var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--ambar-txt);margin-bottom:6px}
 @media(max-width:900px){.steps,.lv{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}}
-@media(max-width:520px){.lv{grid-template-columns:1fr}}
+@media(max-width:600px){.steps,.lv{grid-template-columns:1fr}.step{grid-template-columns:24px 1fr;column-gap:14px}.step .p{grid-row:1/3;margin-top:2px}}
 /* about + faq */
 .about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:start}
 .facts{display:grid;gap:0;border-top:1px solid var(--linha)}
@@ -221,6 +222,7 @@ footer{background:var(--navy);color:var(--tinta-s-e);border-top:1px solid var(--
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:center}
 footer .logo svg{height:28px}
 footer a{color:var(--papel)}
+.talk{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.talk span{font:600 16px/1 var(--d);color:var(--papel)}.talk .btn{min-height:44px;padding:8px 18px}
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(13,21,48,.96);border-top:1px solid var(--linha-e)}
 .mbar .btn{flex:1;min-height:48px;padding:10px 12px;font-size:15px}
 @media(max-width:760px){.mbar{display:flex}}
@@ -268,7 +270,7 @@ footer a{color:var(--papel)}
         </div>
         <table class="mini">
           <thead><tr><th>Documento</th><th>Status</th><th>Valor</th></tr></thead>
-          <tbody id="heroRows"></tbody>
+          <tbody id="heroRows"><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td></tr></tbody>
         </table>
       </div>
       <div class="kpis">
@@ -328,7 +330,7 @@ footer a{color:var(--papel)}
           <div class="msg bot">Bom dia! A nota 2318 (R$ 1.840) venceu ontem. Segue o PIX para pagamento. Qualquer dúvida, estou aqui.<time>09:00 · enviado automaticamente</time></div>
           <div class="msg me">Opa, passou batido. Pago hoje!<time>09:14</time></div>
           <div class="msg bot">Pagamento recebido. Obrigado! Baixa feita no controle.<time>15:32 · automático</time></div>
-          <div class="msg bot" style="background:#3A2A12;color:#F6D59E">Resumo para o Fábio: 3 cobranças enviadas, 2 pagas, R$ 3.120 recuperados hoje.<time>18:00 · relatório do dia</time></div>
+          <div class="msg bot" style="background:#3A2A12;color:#F6D59E">Resumo para o gestor: 3 cobranças enviadas, 2 pagas, R$ 3.120 recuperados hoje.<time>18:00 · relatório do dia</time></div>
         </div>
       </div>
       <div class="explain">
@@ -366,7 +368,7 @@ footer a{color:var(--papel)}
           <div class="row"><span>Frango (kg)</span><b id="aFr">0</b></div>
           <div class="row"><span>Leite (L)</span><b id="aLe">0</b></div>
           <div class="row"><span>Previsto pelo cardápio</span><b>38 kg</b></div>
-          <div class="alert" id="aAl">Saída 21% acima do cardápio. Fábio e a nutricionista foram avisados.</div>
+          <div class="alert" id="aAl">Saída 21% acima do cardápio. Gestor e nutricionista foram avisados.</div>
           <div class="alert" id="aAl2" style="background:rgba(46,196,182,.12);border-color:rgba(46,196,182,.5);color:#BDF1EB">Previsão: comprar 112 kg na quinta, não 140.</div>
         </div>
       </div>
@@ -416,27 +418,20 @@ footer a{color:var(--papel)}
   <div class="wrap">
     <p class="rot">Pacotes</p>
     <h2 id="h-pk" class="reveal">Começa pequeno e cresce sem refazer o trabalho</h2>
-    <p class="sub" style="margin-top:14px">O valor final sai do diagnóstico, com o retorno calculado pelos seus números. Licenças e leitura com IA incluídas.</p>
+    <p class="sub" style="margin-top:14px">O projeto se paga com a economia que ele mesmo gera. Depois disso, o que sobra vira lucro todo mês.</p>
+    <p class="price" style="margin-top:18px;white-space:normal;font-size:clamp(22px,3vw,28px)">Mensalidade a partir de <span style="white-space:nowrap">R$ 320</span><small>Implantação sob medida, definida no diagnóstico. Licenças e leitura com IA incluídas.</small></p>
     <div class="pk">
-      <article class="card reveal"><p class="rot" style="margin:0">Até 10 pessoas</p><h3>Essencial</h3><div class="price">a partir de R$ 2.400<small>de implantação + R$ 320/mês</small></div>
-        <ul><li>Notas e contas em PDF lidas sozinhas</li><li>Painel em modelo pronto</li><li>Alertas de vencimento e cobrança</li><li>Relatório mensal com recomendações</li></ul>
-        <a class="btn btn-navy" data-zap="essencial" href="#">Quero o Essencial</a></article>
-      <article class="card feat reveal"><p class="rot" style="margin:0">10 a 30 pessoas</p><h3>Profissional</h3><div class="price">a partir de R$ 4.300<small>de implantação + R$ 720/mês</small></div>
-        <ul><li>Até 3 fontes: PDFs, ERP e planilhas</li><li>Painel adaptado à sua empresa</li><li>Automações de rotina e cobrança</li><li>Reunião mensal de resultados</li><li>Treino para até 10 pessoas</li></ul>
-        <a class="btn btn-navy" data-zap="profissional" href="#">Quero o Profissional</a></article>
-      <article class="card reveal"><p class="rot" style="margin:0">30+ pessoas ou vários sistemas</p><h3>Avançado</h3><div class="price">a partir de R$ 8.000<small>de implantação + R$ 1.200/mês</small></div>
-        <ul><li>4 ou mais sistemas integrados</li><li>Painel e apps sob medida</li><li>Previsão de demanda e estoque</li><li>Documentos escaneados, com IA</li><li>Reunião quinzenal</li></ul>
-        <a class="btn btn-navy" data-zap="avancado" href="#">Quero o Avançado</a></article>
+      <article class="card reveal"><p class="rot" style="margin:0">Até 10 pessoas</p><h3>Essencial</h3>        <ul><li>Notas e contas em PDF lidas sozinhas</li><li>Painel em modelo pronto</li><li>Alertas de vencimento e cobrança</li><li>Relatório mensal com recomendações</li></ul></article>
+      <article class="card feat reveal"><p class="rot" style="margin:0">10 a 30 pessoas</p><h3>Profissional</h3>        <ul><li>Até 3 fontes: PDFs, ERP e planilhas</li><li>Painel adaptado à sua empresa</li><li>Automações de rotina e cobrança</li><li>Reunião mensal de resultados</li><li>Treino para até 10 pessoas</li></ul></article>
+      <article class="card reveal"><p class="rot" style="margin:0">30+ pessoas ou vários sistemas</p><h3>Avançado</h3>        <ul><li>4 ou mais sistemas integrados</li><li>Painel e apps sob medida</li><li>Previsão de demanda e estoque</li><li>Documentos escaneados, com IA</li><li>Reunião quinzenal</li></ul></article>
     </div>
     <h3 style="margin-top:56px" class="reveal">Contratar ou terceirizar: o custo do primeiro ano</h3>
     <div class="cmp" role="list">
       <div role="listitem"><span>Analista de BI (CLT)</span><i style="width:100%"></i><b>R$ 94,5 mil</b></div>
       <div role="listitem"><span>Assistente administrativo (CLT)</span><i style="width:49.6%"></i><b>R$ 46,9 mil</b></div>
-      <div role="listitem" class="us"><span>Pacote Avançado</span><i style="width:23.7%"></i><b>R$ 22,4 mil</b></div>
-      <div role="listitem" class="us"><span>Pacote Profissional</span><i style="width:13.7%"></i><b>R$ 12,9 mil</b></div>
-      <div role="listitem" class="us e"><span>Pacote Essencial</span><i style="width:6.6%"></i><b>R$ 6,2 mil</b></div>
+      <div role="listitem" class="us e"><span>Absolutos (mensalidade mínima)</span><i style="width:4.1%"></i><b>R$ 3,8 mil</b></div>
     </div>
-    <p class="small muted" style="margin-top:12px">Salário médio do Novo CAGED (salario.com.br, nov/2026), BI no Brasil e assistente em SP, + 27,4% de FGTS, 13º e férias (Simples Nacional) + R$ 500/mês de benefícios. Pacotes pelo valor de entrada.</p>
+    <p class="small muted" style="margin-top:12px">Salário médio do Novo CAGED (salario.com.br, nov/2026), BI no Brasil e assistente em SP, + 27,4% de FGTS, 13º e férias (Simples Nacional) + R$ 500/mês de benefícios. Mensalidade mínima × 12 meses; a implantação depende do diagnóstico.</p>
   </div>
 </section>
 
@@ -450,7 +445,7 @@ footer a{color:var(--papel)}
       <div><strong>+16%</strong><span>eficiência da produção · indústria</span></div>
       <div><strong>+32%</strong><span>conversão de publicidade · mídia</span></div>
     </div>
-    <p class="note" style="margin-top:20px">Projetos de que o Fábio participou. Clientes citados só pelo setor.</p>
+    <p class="note" style="margin-top:20px">Projetos de que nossa equipe participou. Clientes citados só pelo setor.</p>
   </div>
 </section>
 
@@ -459,7 +454,7 @@ footer a{color:var(--papel)}
     <p class="rot">Método Absolutos</p>
     <h2 id="h-met" class="reveal">Primeiro o diagnóstico. Depois a ferramenta.</h2>
     <div class="steps" id="steps">
-      <div class="step"><span class="p"></span><h3>Diagnóstico</h3><p class="muted">Conversa de 30 minutos e 3 meses dos seus documentos. Achamos onde estão o tempo e o dinheiro perdidos.</p></div>
+      <div class="step"><span class="p"></span><h3>Diagnóstico</h3><p class="muted">Uma conversa sem custo e alguns meses dos seus documentos. Achamos onde estão o tempo e o dinheiro perdidos.</p></div>
       <div class="step"><span class="p"></span><h3>Planejamento</h3><p class="muted">O que dá mais resultado primeiro, com escopo, prazo e indicador de sucesso.</p></div>
       <div class="step"><span class="p"></span><h3>Desenvolvimento</h3><p class="muted">Ciclos curtos, validando com quem vai usar. Primeiro painel em cerca de 2 semanas.</p></div>
       <div class="step"><span class="p"></span><h3>Resultado</h3><p class="muted">Ganho medido em custo, tempo e receita. A equipe entende e usa.</p></div>
@@ -476,9 +471,9 @@ footer a{color:var(--papel)}
 <section class="band" style="padding-top:0" aria-labelledby="h-quem">
   <div class="wrap about">
     <div>
-      <p class="rot">Quem faz</p>
-      <h2 id="h-quem" class="reveal">Fábio Novaes, consultor de dados e IA</h2>
-      <p class="sub" style="margin-top:16px">Uma consultoria boutique: quem conversa com você é quem constrói. Experiência de projetos de grande porte, no tamanho da sua empresa, explicada de um jeito que a equipe entende.</p>
+      <p class="rot">Quem atende</p>
+      <h2 id="h-quem" class="reveal">Você fala com pessoas, não com máquinas</h2>
+      <p class="sub" style="margin-top:16px">A tecnologia faz o trabalho repetitivo. As conversas, as decisões e o acompanhamento são com gente que entende o seu negócio, conhece a sua rotina e explica os números de um jeito que a equipe usa.</p>
     </div>
     <div class="facts reveal">
       <div><b>Experiência</b><span>Projetos de dados em mobilidade urbana, indústria e mídia; inovação na Motiva (antiga CCR)</span></div>
@@ -507,16 +502,15 @@ footer a{color:var(--papel)}
   <div class="wrap">
     <div>
       <p class="rot">Próximo passo</p>
-      <h2 id="h-fim">Veja os números da sua empresa em uma semana<span class="dot" aria-hidden="true"></span></h2>
+      <h2 id="h-fim">Veja os números da sua empresa<span class="dot" aria-hidden="true"></span></h2>
       <div class="ctas" style="margin-top:28px">
-        <a class="btn btn-zap" data-zap="diagnostico" href="#"><svg class="zap-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Agendar conversa de 30 min</a>
-        <a class="btn btn-line" href="mailto:fabio@absolutosdatalab.com">fabio@absolutosdatalab.com</a>
+        <a class="btn btn-zap" data-zap="diagnostico" href="#"><svg class="zap-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Agendar diagnóstico sem custo</a>
       </div>
     </div>
     <ol class="ol">
-      <li><span><b>Conversa de 30 minutos</b>Entendo a rotina e os documentos da empresa. Sem custo.</span></li>
-      <li><span><b>Você envia 3 meses de documentos</b>Notas emitidas e contas pagas, em PDF ou planilha.</span></li>
-      <li><span><b>Diagnóstico pronto</b>Painel com os seus números e o retorno calculado.</span></li>
+      <li><span><b>Diagnóstico</b>Uma conversa sem custo para conhecer a empresa e os seus objetivos.</span></li>
+      <li><span><b>Entenda o que pode ser feito</b>Analisamos suas rotinas, documentos e tarefas.</span></li>
+      <li><span><b>Veja uma amostra do resultado</b>Um painel com os seus números e o retorno calculado.</span></li>
     </ol>
   </div>
 </section>
@@ -525,7 +519,7 @@ footer a{color:var(--papel)}
 <footer>
   <div class="wrap">
     <a class="logo" href="#topo" aria-label="Absolutos DataLab"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1741.5 360.0" role="img" aria-hidden="true" focusable="false" xmlns:c2pa="http://c2pa.org/manifest"><circle cx="180.0" cy="180.0" r="180.0" fill="#F5F3EE"/><path transform="translate(94.4 246.3) scale(0.24840)" d="M518 0L408 0L408-161L385-161L385-340Q385-387 362-410Q339-433 291-433L291-433Q266-433 231-432Q196-431 160.5-429.5Q125-428 97-426L97-426L97-544Q120-546 149-548Q178-550 208.5-550.5Q239-551 266-551L266-551Q350-551 405.5-529Q461-507 489.5-460Q518-413 518-337L518-337L518 0ZM233 14L233 14Q174 14 129.5-7Q85-28 60.5-67Q36-106 36-161L36-161Q36-221 65.5-259Q95-297 148.5-316Q202-335 274-335L274-335L400-335L400-252L272-252Q224-252 198.5-228.5Q173-205 173-168L173-168Q173-131 198.5-108Q224-85 272-85L272-85Q301-85 325.5-95.5Q350-106 366.5-131.5Q383-157 385-201L385-201L419-162Q414-105 391.5-66Q369-27 329.5-6.5Q290 14 233 14Z" fill="#0D1530"/><circle cx="274.6" cy="222.9" r="23.4" fill="#E8A33D"/><g transform="translate(440 233) scale(0.15)"><g fill="#F5F3EE"><path transform="translate(0.0 0)" d="M504 0L411 0L411-161L392-161L392-343Q392-393 366-419Q340-445 289-445L289-445Q261-445 227-444Q193-443 161-442Q128-440 103-438L103-438L103-539Q125-541 152-543Q178-544 207-545Q235-546 261-546L261-546Q343-546 397-525Q451-504 478-459Q504-413 504-337L504-337L504 0ZM236 14L236 14Q177 14 133-7Q89-27 65-67Q41-106 41-161L41-161Q41-219 69-257Q96-295 147-314Q198-333 269-333L269-333L404-333L404-256L266-256Q213-256 185-231Q157-205 157-164L157-164Q157-123 185-99Q213-74 266-74L266-74Q297-74 325-86Q353-97 372-124Q390-151 392-200L392-200L422-161Q417-104 395-66Q372-27 333-7Q293 14 236 14Z"/><path transform="translate(546.0 0)" d="M386 18L386 18Q320 18 269-11Q217-40 188-95Q158-150 155-228L155-228L179-228L179 0L86 0L86-730L203-730L203-370L168-305Q171-391 202-447Q232-502 282-529Q332-556 394-556L394-556Q451-556 498-535Q544-514 578-477Q611-439 629-389Q646-339 646-281L646-281L646-261Q646-203 628-153Q610-103 576-65Q541-26 493-4Q445 18 386 18ZM365-83L365-83Q414-83 451-107Q488-131 509-174Q529-216 529-271L529-271Q529-327 508-369Q487-410 451-433Q414-456 365-456L365-456Q321-456 283-436Q245-416 222-379Q199-341 199-288L199-288L199-245Q199-194 223-158Q246-121 284-102Q322-83 365-83Z"/><path transform="translate(1205.0 0)" d="M272 16L272 16Q163 16 103-30Q42-76 39-157L39-157L147-157Q149-127 178-102Q207-77 273-77L273-77Q329-77 361-99Q393-121 393-154L393-154Q393-184 370-202Q346-219 290-225L290-225L237-230Q154-239 106-279Q57-319 57-387L57-387Q57-441 84-478Q111-515 159-535Q206-555 268-555L268-555Q364-555 423-513Q482-470 484-388L484-388L377-388Q375-419 348-440Q321-461 268-461L268-461Q218-461 192-441Q165-421 165-390L165-390Q165-362 185-346Q205-330 250-325L250-325L303-320Q394-310 448-270Q501-229 501-157L501-157Q501-105 472-66Q443-27 392-6Q340 16 272 16Z"/><path transform="translate(1713.0 0)" d="M339 18L339 18Q268 18 214-6Q160-29 123-68Q86-107 67-157Q48-206 48-259L48-259L48-279Q48-332 68-382Q87-432 125-472Q162-511 216-534Q270-557 339-557L339-557Q408-557 462-534Q515-511 553-472Q591-432 611-382Q630-332 630-279L630-279L630-259Q630-206 611-157Q592-107 555-68Q518-29 464-6Q410 18 339 18ZM339-84L339-84Q394-84 433-109Q472-133 493-175Q513-217 513-269L513-269Q513-322 492-364Q471-406 432-431Q393-455 339-455L339-455Q285-455 246-431Q207-406 186-364Q165-322 165-269L165-269Q165-217 186-175Q206-133 245-109Q284-84 339-84Z"/><path transform="translate(2356.0 0)" d="M210 0L92 0L92-730L210-730L210 0ZM210-640L21-640L21-730L210-730L210-640Z"/><path transform="translate(2617.0 0)" d="M276 16L271 16Q176 16 125-46Q74-107 74-227L74-227L74-539L191-539L191-211Q191-155 222-123Q253-90 306-90L306-90Q360-90 395-125Q429-159 429-219L429-219L429-539L546-539L546 0L453 0L453-230L465-230Q465-149 444-95Q422-40 381-12Q339 16 276 16L276 16Z"/><path transform="translate(3216.0 0)" d="M388 6L307 6Q240 6 194-12Q148-30 125-74Q101-118 101-193L101-193L101-696L212-696L212-183Q212-141 235-119Q257-96 298-96L298-96L388-96L388 6ZM388-452L12-452L12-539L388-539L388-452Z"/><path transform="translate(3607.0 0)" d="M339 18L339 18Q268 18 214-6Q160-29 123-68Q86-107 67-157Q48-206 48-259L48-259L48-279Q48-332 68-382Q87-432 125-472Q162-511 216-534Q270-557 339-557L339-557Q408-557 462-534Q515-511 553-472Q591-432 611-382Q630-332 630-279L630-279L630-259Q630-206 611-157Q592-107 555-68Q518-29 464-6Q410 18 339 18ZM339-84L339-84Q394-84 433-109Q472-133 493-175Q513-217 513-269L513-269Q513-322 492-364Q471-406 432-431Q393-455 339-455L339-455Q285-455 246-431Q207-406 186-364Q165-322 165-269L165-269Q165-217 186-175Q206-133 245-109Q284-84 339-84Z"/><path transform="translate(4250.0 0)" d="M272 16L272 16Q163 16 103-30Q42-76 39-157L39-157L147-157Q149-127 178-102Q207-77 273-77L273-77Q329-77 361-99Q393-121 393-154L393-154Q393-184 370-202Q346-219 290-225L290-225L237-230Q154-239 106-279Q57-319 57-387L57-387Q57-441 84-478Q111-515 159-535Q206-555 268-555L268-555Q364-555 423-513Q482-470 484-388L484-388L377-388Q375-419 348-440Q321-461 268-461L268-461Q218-461 192-441Q165-421 165-390L165-390Q165-362 185-346Q205-330 250-325L250-325L303-320Q394-310 448-270Q501-229 501-157L501-157Q501-105 472-66Q443-27 392-6Q340 16 272 16Z"/></g><circle cx="4918.0" cy="-100" r="100" fill="#E8A33D"/><g fill="#E8A33D"><path transform="translate(5068.0 0)" d="M310 18L310 18Q252 18 205-3Q157-24 122-62Q86-100 67-150Q48-200 48-259L48-259L48-278Q48-336 67-387Q85-437 119-475Q153-513 201-535Q248-556 306-556L306-556Q368-556 418-530Q467-503 498-449Q528-394 531-310L531-310L491-365L491-730L608-730L608 0L515 0L515-234L541-234Q538-147 506-91Q473-35 422-9Q371 18 310 18ZM332-83L332-83Q377-83 414-103Q450-123 473-162Q495-200 495-252L495-252L495-295Q495-346 472-382Q449-418 412-437Q375-456 331-456L331-456Q282-456 245-433Q207-409 186-367Q165-325 165-269L165-269Q165-212 187-170Q208-128 246-106Q284-83 332-83Z"/><path transform="translate(5727.0 0)" d="M504 0L411 0L411-161L392-161L392-343Q392-393 366-419Q340-445 289-445L289-445Q261-445 227-444Q193-443 161-442Q128-440 103-438L103-438L103-539Q125-541 152-543Q178-544 207-545Q235-546 261-546L261-546Q343-546 397-525Q451-504 478-459Q504-413 504-337L504-337L504 0ZM236 14L236 14Q177 14 133-7Q89-27 65-67Q41-106 41-161L41-161Q41-219 69-257Q96-295 147-314Q198-333 269-333L269-333L404-333L404-256L266-256Q213-256 185-231Q157-205 157-164L157-164Q157-123 185-99Q213-74 266-74L266-74Q297-74 325-86Q353-97 372-124Q390-151 392-200L392-200L422-161Q417-104 395-66Q372-27 333-7Q293 14 236 14Z"/><path transform="translate(6273.0 0)" d="M388 6L307 6Q240 6 194-12Q148-30 125-74Q101-118 101-193L101-193L101-696L212-696L212-183Q212-141 235-119Q257-96 298-96L298-96L388-96L388 6ZM388-452L12-452L12-539L388-539L388-452Z"/><path transform="translate(6665.0 0)" d="M504 0L411 0L411-161L392-161L392-343Q392-393 366-419Q340-445 289-445L289-445Q261-445 227-444Q193-443 161-442Q128-440 103-438L103-438L103-539Q125-541 152-543Q178-544 207-545Q235-546 261-546L261-546Q343-546 397-525Q451-504 478-459Q504-413 504-337L504-337L504 0ZM236 14L236 14Q177 14 133-7Q89-27 65-67Q41-106 41-161L41-161Q41-219 69-257Q96-295 147-314Q198-333 269-333L269-333L404-333L404-256L266-256Q213-256 185-231Q157-205 157-164L157-164Q157-123 185-99Q213-74 266-74L266-74Q297-74 325-86Q353-97 372-124Q390-151 392-200L392-200L422-161Q417-104 395-66Q372-27 333-7Q293 14 236 14Z"/><path transform="translate(7211.0 0)" d="M210 0L92 0L92-730L210-730L210 0ZM210-640L21-640L21-730L210-730L210-640Z"/><path transform="translate(7472.0 0)" d="M504 0L411 0L411-161L392-161L392-343Q392-393 366-419Q340-445 289-445L289-445Q261-445 227-444Q193-443 161-442Q128-440 103-438L103-438L103-539Q125-541 152-543Q178-544 207-545Q235-546 261-546L261-546Q343-546 397-525Q451-504 478-459Q504-413 504-337L504-337L504 0ZM236 14L236 14Q177 14 133-7Q89-27 65-67Q41-106 41-161L41-161Q41-219 69-257Q96-295 147-314Q198-333 269-333L269-333L404-333L404-256L266-256Q213-256 185-231Q157-205 157-164L157-164Q157-123 185-99Q213-74 266-74L266-74Q297-74 325-86Q353-97 372-124Q390-151 392-200L392-200L422-161Q417-104 395-66Q372-27 333-7Q293 14 236 14Z"/><path transform="translate(8018.0 0)" d="M386 18L386 18Q320 18 269-11Q217-40 188-95Q158-150 155-228L155-228L179-228L179 0L86 0L86-730L203-730L203-370L168-305Q171-391 202-447Q232-502 282-529Q332-556 394-556L394-556Q451-556 498-535Q544-514 578-477Q611-439 629-389Q646-339 646-281L646-281L646-261Q646-203 628-153Q610-103 576-65Q541-26 493-4Q445 18 386 18ZM365-83L365-83Q414-83 451-107Q488-131 509-174Q529-216 529-271L529-271Q529-327 508-369Q487-410 451-433Q414-456 365-456L365-456Q321-456 283-436Q245-416 222-379Q199-341 199-288L199-288L199-245Q199-194 223-158Q246-121 284-102Q322-83 365-83Z"/></g></g></svg></a>
-    <div>WhatsApp <a data-zap="geral" href="#">(11) 98153-5822</a> · <a href="mailto:fabio@absolutosdatalab.com">fabio@absolutosdatalab.com</a> · <a href="https://www.instagram.com/absolutos.datalab/">@absolutos.datalab</a></div>
+    <div class="talk"><span>Fale conosco</span><a class="btn btn-zap" data-zap="geral" href="#"><svg class="zap-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</a><a class="btn btn-line" style="color:var(--papel)" data-mail href="#">E-mail</a></div>
     <div>Absolutos DataLab · Dados e tecnologia para o seu negócio · Membro do BNI Kaizen</div>
   </div>
 </footer>
@@ -543,27 +537,27 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let origem='';
 try{const q=new URLSearchParams(location.search);origem=q.get('origem')||q.get('utm_source')||(location.hash==='#bio'?'instagram':'')}catch(e){}
 const MSG={
- geral:'Olá, Fábio! Vim pelo site da Absolutos DataLab e quero entender como vocês podem ajudar minha empresa.',
- diagnostico:'Olá, Fábio! Quero agendar a conversa de diagnóstico de 30 minutos.',
- documentos:'Olá, Fábio! Vi a demo de leitura automática de documentos e quero isso na minha empresa.',
- cobranca:'Olá, Fábio! Vi a demo de cobrança automática e quero entender como funcionaria aqui.',
- painel:'Olá, Fábio! Vi a demo do painel de gestão e quero ver o meu negócio assim.',
- app:'Olá, Fábio! Vi a demo do app de estoque e quero algo parecido para a minha operação.',
- essencial:'Olá, Fábio! Tenho interesse no pacote Essencial.',
- profissional:'Olá, Fábio! Tenho interesse no pacote Profissional.',
- avancado:'Olá, Fábio! Tenho interesse no pacote Avançado.'};
+ geral:'Olá! Vim pelo site da Absolutos DataLab e quero entender como vocês podem ajudar minha empresa.',
+ diagnostico:'Olá! Quero agendar a conversa de diagnóstico de 30 minutos.',
+ documentos:'Olá! Vi a demo de leitura automática de documentos e quero isso na minha empresa.',
+ cobranca:'Olá! Vi a demo de cobrança automática e quero entender como funcionaria aqui.',
+ painel:'Olá! Vi a demo do painel de gestão e quero ver o meu negócio assim.',
+ app:'Olá! Vi a demo do app de estoque e quero algo parecido para a minha operação.',
+ essencial:'Olá! Tenho interesse no pacote Essencial.',
+ profissional:'Olá! Tenho interesse no pacote Profissional.',
+ avancado:'Olá! Tenho interesse no pacote Avançado.'};
 const zap=t=>'https://wa.me/'+FONE+'?text='+encodeURIComponent(t+(origem?' (vim pelo '+origem+')':''));
 document.querySelectorAll('[data-zap]').forEach(a=>{a.href=zap(MSG[a.dataset.zap]||MSG.geral);a.target='_blank';a.rel='noopener'});
+document.querySelectorAll('[data-mail]').forEach(a=>{a.href='mailto:'+['fabio','absolutosdatalab.com'].join('@')+'?subject='+encodeURIComponent('Contato pelo site')});
 
 /* hero machine */
 const HERO=[['NF-2301','late','Atrasada','R$ 4.280'],['Boleto Luz','ok','Agendado','R$ 612'],['NF-2304','late','Atrasada','R$ 2.950'],['Assinatura X','late','Sem uso','R$ 139'],['NF-2307','ok','Recebida','R$ 3.400']];
 const hr=document.getElementById('heroRows');
 let hi=0,docs=0,late=0,hrs=0;
 function heroStep(){
- if(hi>=HERO.length){hi=0;hr.innerHTML='';docs=0;late=0;hrs=0}
- const r=HERO[hi++];const tr=document.createElement('tr');tr.className='new';
- [r[0],null,r[3]].forEach((c,i)=>{const td=document.createElement('td');if(i===1){const s=document.createElement('span');s.className='tag '+r[1];s.textContent=r[2];td.appendChild(s)}else td.textContent=c;tr.appendChild(td)});
- hr.appendChild(tr);
+ if(hi>=HERO.length){hi=0;docs=0;late=0;hrs=0;[...hr.rows].forEach(tr=>{tr.className='';tr.cells[0].innerHTML='&nbsp;';tr.cells[1].textContent='';tr.cells[2].textContent=''})}
+ const r=HERO[hi];const tr=hr.rows[hi++];tr.className='';void tr.offsetWidth;tr.className='new';
+ tr.cells[0].textContent=r[0];tr.cells[1].textContent='';const sp=document.createElement('span');sp.className='tag '+r[1];sp.textContent=r[2];tr.cells[1].appendChild(sp);tr.cells[2].textContent=r[3];
  docs+=57;hrs+=3.8;if(r[1]==='late'&&r[2]==='Atrasada')late+=+r[3].replace(/\D/g,'')*2.1;
  document.getElementById('kDocs').textContent=Math.min(docs,288);
  document.getElementById('kLate').textContent=brl(Math.min(late,17916));
@@ -581,8 +575,8 @@ document.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',(
 /* demo: documents */
 const DOC=[['OS-2301.pdf','Gráfica Lume','05/11','R$ 1.240'],['boleto_luz.pdf','Enel','10/11','R$ 612'],['NF-88213.pdf','Papel & Cia','12/11','R$ 2.180'],['foto_recibo.jpg','Posto Sul','14/11','R$ 340'],['OS-2304.pdf','Transp. Rápido','18/11','R$ 980']];
 let docT=[];
-function runDoc(){docT.forEach(clearTimeout);docT=[];const tb=document.getElementById('docRows');tb.innerHTML='';const n=document.getElementById('docNote');n.textContent='Lendo a pasta compartilhada…';
- DOC.forEach((r,i)=>docT.push(setTimeout(()=>{const tr=document.createElement('tr');tr.className='new';r.forEach(c=>{const td=document.createElement('td');td.textContent=c;tr.appendChild(td)});tb.appendChild(tr);if(i===DOC.length-1)n.textContent='5 documentos lidos e conferidos. Total R$ 5.352. Nada digitado.'},reduce?0:600*(i+1))))}
+function runDoc(){docT.forEach(clearTimeout);docT=[];const tb=document.getElementById('docRows');tb.innerHTML='<tr><td>&nbsp;</td><td></td><td></td><td></td></tr>'.repeat(DOC.length);const n=document.getElementById('docNote');n.textContent='Lendo a pasta compartilhada…';
+ DOC.forEach((r,i)=>docT.push(setTimeout(()=>{const tr=tb.rows[i];tr.className='new';r.forEach((c,j)=>{tr.cells[j].textContent=c});if(i===DOC.length-1)n.textContent='5 documentos lidos e conferidos. Total R$ 5.352. Nada digitado.'},reduce?0:600*(i+1))))}
 
 /* demo: cobrança */
 let cobT=[];
@@ -610,7 +604,7 @@ const PK=[{n:'Essencial',max:10,imp:2400,men:320},{n:'Profissional',max:30,imp:4
 function calc(){
  const p=+$('iPes').value,h=+$('iHrs').value,c=+$('iCus').value,f=+$('iFat').value,a=+$('iAtr').value;
  $('oPes').textContent=p;$('oHrs').textContent=h+' h';$('oCus').textContent=brl(c);$('oFat').textContent=brl(f);$('oAtr').textContent=a.toLocaleString('pt-BR')+'%';
- const pk=PK.find(x=>p<=x.max);$('sPac').textContent='Pacote indicado: '+pk.n+' (a partir de '+brl(pk.imp)+' + '+brl(pk.men)+'/mês)';
+ const pk=PK.find(x=>p<=x.max);$('sPac').textContent='Pacote indicado: '+pk.n;
  const tempo=h*4.33*0.5*c;
  const perda=f*(a/100)*0.3;
  const ganho=tempo+perda;
@@ -620,8 +614,8 @@ function calc(){
  $('rPay').firstChild.nodeValue=isFinite(pay)&&pay<=36?(pay<1?'<1':pay.toLocaleString('pt-BR',{maximumFractionDigits:1})):'>36';
  $('rMes').textContent=brl(ganho);$('rSal').textContent=(saldo<0?'−':'+')+brl(Math.abs(saldo)).replace('R$ ','R$ ');
  const mx=Math.max(ano,inv);$('bInv').style.width=(inv/mx*100)+'%';$('bGan').style.width=(ano/mx*100)+'%';
- $('rNote').textContent='Premissas: metade das horas repetitivas automatizada e 30% das perdas recuperadas, contra o pacote '+pk.n+' pelo valor de entrada. Estimativa ilustrativa; o diagnóstico refaz a conta com os seus documentos.';
- $('zapCalc').href=zap('Olá, Fábio! Fiz a conta no site: '+p+' pessoas, '+h+' h/semana em tarefas repetitivas, faturamento de '+brl(f)+'/mês. Deu retorno em '+$('rPay').firstChild.nodeValue+' meses. Quero o diagnóstico com os meus números.');
+ $('rNote').textContent='Premissas: metade das horas repetitivas automatizada e 30% das perdas recuperadas, contra um investimento de referência do pacote '+pk.n+'. Estimativa ilustrativa; o diagnóstico refaz a conta com os seus documentos.';
+ $('zapCalc').href=zap('Olá! Fiz a conta no site: '+p+' pessoas, '+h+' h/semana em tarefas repetitivas, faturamento de '+brl(f)+'/mês. Deu retorno em '+$('rPay').firstChild.nodeValue+' meses. Quero o diagnóstico com os meus números.');
  $('zapCalc').target='_blank';$('zapCalc').rel='noopener';
  try{localStorage.setItem('abs-calc',JSON.stringify({p,h,c,f,a}))}catch(e){}
 }
