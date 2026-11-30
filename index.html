@@ -548,7 +548,7 @@ const MSG={
  avancado:'Olá! Tenho interesse no pacote Avançado.'};
 const zap=t=>'https://wa.me/'+FONE+'?text='+encodeURIComponent(t+(origem?' (vim pelo '+origem+')':''));
 document.querySelectorAll('[data-zap]').forEach(a=>{a.href=zap(MSG[a.dataset.zap]||MSG.geral);a.target='_blank';a.rel='noopener'});
-document.querySelectorAll('[data-mail]').forEach(a=>{a.href='mailto:'+['fabio','absolutosdatalab.com'].join('@')+'?subject='+encodeURIComponent('Contato pelo site')});
+document.querySelectorAll('[data-mail]').forEach(a=>{a.href='mailto:'+['fabio.novaes','absolutosdatalab.com'].join('@')+'?subject='+encodeURIComponent('Contato pelo site')});
 
 /* hero machine */
 const HERO=[['NF-2301','late','Atrasada','R$ 4.280'],['Boleto Luz','ok','Agendado','R$ 612'],['NF-2304','late','Atrasada','R$ 2.950'],['Assinatura X','late','Sem uso','R$ 139'],['NF-2307','ok','Recebida','R$ 3.400']];

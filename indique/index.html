@@ -135,7 +135,7 @@ function build(){
  $('copy').textContent='Copiar mensagem para '+v.n;$('send').textContent='Enviar para '+v.n+' pelo WhatsApp';
  $('hCopy').textContent='Copiar: cole a mensagem na conversa com '+v.n+'.';
  $('hSend').textContent='WhatsApp: abre o app para você escolher '+v.n+' e enviar a mensagem.';
- $('tell').href='mailto:'+['fabio','absolutosdatalab.com'].join('@')+'?subject='+encodeURIComponent('Indicação BNI: '+v.n+(v.e?' ('+v.e+')':''))+'&body='+encodeURIComponent('Olá, equipe Absolutos DataLab!\n\n'+(v.eu?'Sou '+v.eu+', do BNI, e ':'Sou do BNI e ')+'acabei de indicar '+v.n+(v.e?', da '+v.e:'')+'.\nO que comentou: '+v.p+'.\n\nMensagem que enviei:\n'+t);
+ $('tell').href='mailto:'+['fabio.novaes','absolutosdatalab.com'].join('@')+'?subject='+encodeURIComponent('Indicação BNI: '+v.n+(v.e?' ('+v.e+')':''))+'&body='+encodeURIComponent('Olá, equipe Absolutos DataLab!\n\n'+(v.eu?'Sou '+v.eu+', do BNI, e ':'Sou do BNI e ')+'acabei de indicar '+v.n+(v.e?', da '+v.e:'')+'.\nO que comentou: '+v.p+'.\n\nMensagem que enviei:\n'+t);
  return t}
 ['fNome','fEmp','fProb','fOutro','fEu'].forEach(id=>{$(id).addEventListener('input',()=>{ok.textContent='';build()});$(id).addEventListener('change',build)});
 $('f').addEventListener('submit',e=>e.preventDefault());
