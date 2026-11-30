@@ -33,6 +33,14 @@ li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--am
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24px;align-items:start}
 .qr{background:var(--branco);border:1px solid var(--linha);border-radius:12px;padding:16px;display:grid;justify-items:center;gap:8px;font-size:13px;color:var(--suave);text-align:center}
 #qr img,#qr canvas{width:180px;height:180px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.fld{display:grid;gap:6px}.fld[hidden],.out[hidden],.hint[hidden]{display:none}.fld label{font-weight:600;font-size:15px}.opt{font-weight:400;color:var(--suave)}
+input,select{width:100%;min-height:48px;font:16px/1.3 "IBM Plex Sans",sans-serif;padding:10px 12px;border:1px solid var(--linha);border-radius:10px;background:var(--branco);color:var(--navy)}
+input:focus-visible,select:focus-visible{outline:3px solid #2EC4B6;outline-offset:1px}
+.err{color:#A32D2D;font-size:13px;min-height:0}.err:empty{display:none}
+.out{margin-top:20px}.msgbox{background:var(--branco);border:1px solid var(--linha);border-left:4px solid var(--ambar);border-radius:0;padding:16px 18px;margin:0;white-space:pre-line}
+.hint{color:var(--suave);font-size:14px;margin:14px 0 0}
+@media(max-width:640px){.form{grid-template-columns:1fr}}
 textarea{width:100%;min-height:150px;font:16px/1.5 "IBM Plex Sans",sans-serif;padding:14px;border:1px solid var(--linha);border-radius:12px;background:var(--branco);color:var(--navy);resize:vertical}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:6px;font:600 16px/1.2 "IBM Plex Sans",sans-serif;text-decoration:none;border:1.5px solid var(--navy);background:var(--navy);color:var(--papel);cursor:pointer}
@@ -72,17 +80,36 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "IBM Plex Sans",sans-serif;pa
       <li><span class="q">"Quero usar IA, mas não sei por onde começar."</span></li>
     </ul>
   </section>
-  <section>
-    <h2>Mensagem pronta para apresentar</h2>
-    <p style="color:var(--suave);margin:0 0 12px">Edite os nomes, copie e mande no grupo com os dois.</p>
-    <label for="msg" class="rot" style="display:block;color:var(--ambar-t)">Texto da apresentação</label>
-    <textarea id="msg">Oi, [nome]! Quero te apresentar o Fábio, da Absolutos DataLab. Ele cria automações e painéis para empresas do nosso porte, a partir das planilhas e notas que a gente já tem, e calcula o retorno antes de começar. Lembrei de você quando falou de [problema]. Fábio, o [nome] é da [empresa]. Vale uma conversa de 30 minutos!</textarea>
-    <div class="row">
-      <button class="btn" id="copy" type="button">Copiar mensagem</button>
-      <a class="btn zap" id="zap" href="#">Avisar o Fábio no WhatsApp</a>
-      <a class="btn line" href="https://absolutosdatalab.com/?origem=bni">Ver o site</a>
+  <section aria-labelledby="h-msg">
+    <h2 id="h-msg">Monte a apresentação</h2>
+    <p style="color:var(--suave);margin:0 0 16px">Preencha os campos e a mensagem fica pronta para enviar ao seu contato.</p>
+    <form id="f" class="form" novalidate>
+      <div class="fld"><label for="fNome">Nome do seu contato</label><input id="fNome" autocomplete="off" placeholder="Ex.: Carla" required><span class="err" id="eNome"></span></div>
+      <div class="fld"><label for="fEmp">Empresa dele <span class="opt">(opcional)</span></label><input id="fEmp" autocomplete="off" placeholder="Ex.: Padaria Bom Grão"></div>
+      <div class="fld"><label for="fProb">O que ele comentou</label>
+        <select id="fProb" required>
+          <option value="">Escolha…</option>
+          <option>não sabe a margem de cada produto</option>
+          <option>o estoque nunca bate</option>
+          <option>tem cliente atrasado e ninguém cobra</option>
+          <option>passa o fim do mês montando planilha</option>
+          <option>quer usar IA e não sabe por onde começar</option>
+          <option value="outro">Outra coisa (escrever)</option>
+        </select><span class="err" id="eProb"></span></div>
+      <div class="fld" id="wOutro" hidden><label for="fOutro">Escreva com as palavras dele</label><input id="fOutro" autocomplete="off" placeholder="Ex.: perde vendas por falta de produto"></div>
+      <div class="fld"><label for="fEu">Seu nome <span class="opt">(opcional, para assinar)</span></label><input id="fEu" autocomplete="name" placeholder="Ex.: Marcos"></div>
+    </form>
+    <div class="out" id="out" hidden>
+      <p class="rot" style="color:var(--ambar-t);margin:0 0 8px">Mensagem pronta</p>
+      <p id="msg" class="msgbox"></p>
+      <div class="row">
+        <button class="btn" id="copy" type="button">Copiar mensagem</button>
+        <a class="btn zap" id="send" href="#">Enviar pelo WhatsApp</a>
+        <a class="btn line" id="tell" href="#">Avisar a Absolutos</a>
+      </div>
+      <p class="ok" id="ok" aria-live="polite"></p>
     </div>
-    <p class="ok" id="ok" aria-live="polite"></p>
+    <p class="hint" id="hint">A mensagem aparece aqui assim que você preencher o nome e o que ele comentou.</p>
   </section>
   <p style="font-size:14px;color:var(--suave)">Absolutos DataLab · absolutosdatalab.com</p>
 </div></main>
@@ -90,9 +117,23 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "IBM Plex Sans",sans-serif;pa
 <script>
 {
 try{new QRCode(document.getElementById('qr'),{text:'https://absolutosdatalab.com/?origem=bni',width:360,height:360,colorDark:'#0D1530',colorLight:'#FFFFFF',correctLevel:QRCode.CorrectLevel.M})}catch(e){document.getElementById('qr').textContent='absolutosdatalab.com'}
-const ok=document.getElementById('ok');
-document.getElementById('copy').addEventListener('click',async()=>{const t=document.getElementById('msg');try{await navigator.clipboard.writeText(t.value);ok.textContent='Mensagem copiada.'}catch(e){t.select();ok.textContent='Selecionei o texto: use Ctrl+C ou "Copiar".'}});
-const z=document.getElementById('zap');z.href='https://wa.me/5511981535822?text='+encodeURIComponent('Oi, Fábio! Sou do BNI Kaizen e tenho uma indicação para você.');z.target='_blank';z.rel='noopener';
+const $=id=>document.getElementById(id),ok=$('ok');
+const val=()=>{const p=$('fProb').value==='outro'?$('fOutro').value.trim():$('fProb').value;return{n:$('fNome').value.trim(),e:$('fEmp').value.trim(),p,eu:$('fEu').value.trim()}};
+function build(){
+ $('wOutro').hidden=$('fProb').value!=='outro';
+ const v=val();$('eNome').textContent='';$('eProb').textContent='';
+ if(!v.n||!v.p){$('out').hidden=true;$('hint').hidden=false;return ''}
+ const t='Oi, '+v.n+'! Quero te apresentar a Absolutos DataLab'+'. Eles criam automações e painéis para empresas do nosso porte, a partir das planilhas e notas que a gente já tem, e calculam o retorno antes de começar.\n\nLembrei de você quando comentou que '+v.p+(v.e?' na '+v.e:'')+'. Vale uma conversa de diagnóstico sem custo: absolutosdatalab.com/?origem=bni'+(v.eu?'\n\n'+v.eu+' · BNI Kaizen':'');
+ $('msg').textContent=t;$('out').hidden=false;$('hint').hidden=true;
+ $('send').href='https://wa.me/?text='+encodeURIComponent(t);
+ $('tell').href='https://wa.me/5511981535822?text='+encodeURIComponent('Olá! Sou do BNI Kaizen'+(v.eu?' ('+v.eu+')':'')+' e acabei de indicar '+v.n+(v.e?', da '+v.e:'')+'. Ele comentou que '+v.p+'.');
+ return t}
+['fNome','fEmp','fProb','fOutro','fEu'].forEach(id=>{$(id).addEventListener('input',()=>{ok.textContent='';build()});$(id).addEventListener('change',build)});
+$('f').addEventListener('submit',e=>e.preventDefault());
+[$('send'),$('tell')].forEach(a=>{a.target='_blank';a.rel='noopener'});
+$('copy').addEventListener('click',async()=>{const v=val();if(!v.n){$('eNome').textContent='Escreva o nome do contato.';$('fNome').focus();return}if(!v.p){$('eProb').textContent='Escolha o que ele comentou.';$('fProb').focus();return}
+ const t=build();try{await navigator.clipboard.writeText(t);ok.textContent='Mensagem copiada. É só colar no WhatsApp.'}catch(e){const r=document.createRange();r.selectNodeContents($('msg'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);ok.textContent='Texto selecionado: use Ctrl+C (ou Copiar no celular).'}});
+build();
 }
 </script>
 </body>
