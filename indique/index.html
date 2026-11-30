@@ -40,6 +40,7 @@ input:focus-visible,select:focus-visible{outline:3px solid #2EC4B6;outline-offse
 .err{color:#A32D2D;font-size:13px;min-height:0}.err:empty{display:none}
 .out{margin-top:20px}.msgbox{background:var(--branco);border:1px solid var(--linha);border-left:4px solid var(--ambar);border-radius:0;padding:16px 18px;margin:0;white-space:pre-line}
 .hint{color:var(--suave);font-size:14px;margin:14px 0 0}
+.how{margin:14px 0 0;gap:6px;font-size:14px;color:var(--suave)}.how li::before{width:7px;height:7px;margin-top:8px}
 @media(max-width:640px){.form{grid-template-columns:1fr}}
 textarea{width:100%;min-height:150px;font:16px/1.5 "IBM Plex Sans",sans-serif;padding:14px;border:1px solid var(--linha);border-radius:12px;background:var(--branco);color:var(--navy);resize:vertical}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
@@ -53,7 +54,7 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "IBM Plex Sans",sans-serif;pa
 </head>
 <body>
 <header class="top"><div class="in">
-  <p class="rot" style="margin:0 0 12px;color:var(--ambar)">BNI Kaizen · Como me indicar</p>
+  <p class="rot" style="margin:0 0 12px;color:var(--ambar)">BNI · Como indicar a Absolutos DataLab</p>
   <h1>Procuro donos de empresas que controlam tudo em planilhas<span class="dot" aria-hidden="true"></span></h1>
   <p>Fábio Novaes, Absolutos DataLab. Automações, painéis e apps sob medida para pequenas e médias empresas. Projetos que se pagam em meses.</p>
 </div></header>
@@ -103,10 +104,15 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "IBM Plex Sans",sans-serif;pa
       <p class="rot" style="color:var(--ambar-t);margin:0 0 8px">Mensagem pronta</p>
       <p id="msg" class="msgbox"></p>
       <div class="row">
-        <button class="btn" id="copy" type="button">Copiar mensagem</button>
-        <a class="btn zap" id="send" href="#">Enviar pelo WhatsApp</a>
-        <a class="btn line" id="tell" href="#">Avisar a Absolutos</a>
+        <button class="btn" id="copy" type="button">Copiar mensagem para o seu contato</button>
+        <a class="btn zap" id="send" href="#">Enviar ao seu contato pelo WhatsApp</a>
+        <a class="btn line" id="tell" href="#">Avisar a Absolutos DataLab por e-mail</a>
       </div>
+      <ul class="how">
+        <li id="hCopy">Copiar: cole a mensagem na conversa com o seu contato.</li>
+        <li id="hSend">WhatsApp: abre o app para você escolher o seu contato e enviar a mensagem a ele.</li>
+        <li>E-mail: avisa a Absolutos DataLab de quem você indicou, para a gente se preparar para a conversa.</li>
+      </ul>
       <p class="ok" id="ok" aria-live="polite"></p>
     </div>
     <p class="hint" id="hint">A mensagem aparece aqui assim que você preencher o nome e o que ele comentou.</p>
@@ -123,14 +129,17 @@ function build(){
  $('wOutro').hidden=$('fProb').value!=='outro';
  const v=val();$('eNome').textContent='';$('eProb').textContent='';
  if(!v.n||!v.p){$('out').hidden=true;$('hint').hidden=false;return ''}
- const t='Oi, '+v.n+'! Quero te apresentar a Absolutos DataLab'+'. Eles criam automações e painéis para empresas do nosso porte, a partir das planilhas e notas que a gente já tem, e calculam o retorno antes de começar.\n\nLembrei de você quando comentou que '+v.p+(v.e?' na '+v.e:'')+'. Vale uma conversa de diagnóstico sem custo: absolutosdatalab.com/?origem=bni'+(v.eu?'\n\n'+v.eu+' · BNI Kaizen':'');
+ const t='Oi, '+v.n+'! Quero te apresentar a Absolutos DataLab, parceira aqui do BNI. Eles criam automações e painéis para empresas do nosso porte, a partir das planilhas e notas que a gente já tem, e calculam o retorno antes de começar.\n\nLembrei de você quando comentou que '+v.p+(v.e?' na '+v.e:'')+'. Vale uma conversa de diagnóstico sem custo: absolutosdatalab.com/?origem=bni'+(v.eu?'\n\n'+v.eu:'');
  $('msg').textContent=t;$('out').hidden=false;$('hint').hidden=true;
  $('send').href='https://wa.me/?text='+encodeURIComponent(t);
- $('tell').href='https://wa.me/5511981535822?text='+encodeURIComponent('Olá! Sou do BNI Kaizen'+(v.eu?' ('+v.eu+')':'')+' e acabei de indicar '+v.n+(v.e?', da '+v.e:'')+'. Ele comentou que '+v.p+'.');
+ $('copy').textContent='Copiar mensagem para '+v.n;$('send').textContent='Enviar para '+v.n+' pelo WhatsApp';
+ $('hCopy').textContent='Copiar: cole a mensagem na conversa com '+v.n+'.';
+ $('hSend').textContent='WhatsApp: abre o app para você escolher '+v.n+' e enviar a mensagem.';
+ $('tell').href='mailto:'+['fabio','absolutosdatalab.com'].join('@')+'?subject='+encodeURIComponent('Indicação BNI: '+v.n+(v.e?' ('+v.e+')':''))+'&body='+encodeURIComponent('Olá, equipe Absolutos DataLab!\n\n'+(v.eu?'Sou '+v.eu+', do BNI, e ':'Sou do BNI e ')+'acabei de indicar '+v.n+(v.e?', da '+v.e:'')+'.\nO que comentou: '+v.p+'.\n\nMensagem que enviei:\n'+t);
  return t}
 ['fNome','fEmp','fProb','fOutro','fEu'].forEach(id=>{$(id).addEventListener('input',()=>{ok.textContent='';build()});$(id).addEventListener('change',build)});
 $('f').addEventListener('submit',e=>e.preventDefault());
-[$('send'),$('tell')].forEach(a=>{a.target='_blank';a.rel='noopener'});
+$('send').target='_blank';$('send').rel='noopener';
 $('copy').addEventListener('click',async()=>{const v=val();if(!v.n){$('eNome').textContent='Escreva o nome do contato.';$('fNome').focus();return}if(!v.p){$('eProb').textContent='Escolha o que ele comentou.';$('fProb').focus();return}
  const t=build();try{await navigator.clipboard.writeText(t);ok.textContent='Mensagem copiada. É só colar no WhatsApp.'}catch(e){const r=document.createRange();r.selectNodeContents($('msg'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);ok.textContent='Texto selecionado: use Ctrl+C (ou Copiar no celular).'}});
 build();
