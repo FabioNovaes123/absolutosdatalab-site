@@ -6,7 +6,7 @@
 <title>Absolutos DataLab · Menos tarefa. Mais decisão.</title>
 <meta name="description" content="Automações, painéis (BI) e apps sob medida para pequenas e médias empresas. Projetos que se pagam em meses, feitos a partir dos dados que você já tem.">
 <meta property="og:title" content="Absolutos DataLab · Menos tarefa. Mais decisão.">
-<meta property="og:description" content="Automações, painéis e apps sob medida para PMEs. Calcule em 1 minuto quanto tempo o projeto leva para se pagar.">
+<meta property="og:description" content="Automações, painéis e apps sob medida para PMEs. Calcule em 1 minuto quanto sua empresa perde por mês.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://absolutosdatalab.com/">
 <meta name="theme-color" content="#0D1530">
@@ -96,6 +96,7 @@ table.mini{width:100%;border-collapse:collapse;font-size:13px;font-variant-numer
 .kpi strong{display:block;font:600 clamp(18px,2.2vw,24px)/1.1 var(--d);font-variant-numeric:tabular-nums;white-space:nowrap}
 .kpi strong.am{color:var(--ambar)}
 .kpi span{font-size:12px;color:var(--tinta-s-e)}
+@media(max-width:600px){.kpis{grid-template-columns:1fr;gap:8px}.kpi{display:flex;align-items:baseline;gap:12px;padding:10px 14px}.kpi strong{font-size:20px;min-width:7.2ch}.kpi span{font-size:13px}}
 .note{font-size:12.5px;color:var(--tinta-s-e)}
 /* problems */
 .cards4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
@@ -152,14 +153,16 @@ table.mini{width:100%;border-collapse:collapse;font-size:13px;font-variant-numer
 .field small{display:block;color:var(--tinta-s-e);font-size:13px;margin-top:6px}
 input[type=range]{width:100%;height:44px;accent-color:var(--ambar);background:transparent}
 .result{background:var(--navy2);border:1px solid var(--linha-e);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;gap:18px}
-.payback{font:600 clamp(56px,9vw,96px)/.95 var(--d);letter-spacing:-.04em;color:var(--papel);font-variant-numeric:tabular-nums}
+.payback{font:600 clamp(40px,5.6vw,72px)/1 var(--d);white-space:nowrap;letter-spacing:-.04em;color:var(--papel);font-variant-numeric:tabular-nums}
 .payback span{font-size:.32em;letter-spacing:-.01em;color:var(--tinta-s-e);margin-left:8px}
 .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .split div{border-top:1px solid var(--linha-e);padding-top:10px}
 .split strong{display:block;font:600 22px/1.2 var(--d);font-variant-numeric:tabular-nums;white-space:nowrap}
 .split span{font-size:13px;color:var(--tinta-s-e)}
 .yr{display:grid;gap:8px}
-.yr div{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center;font-size:13px;color:var(--tinta-s-e)}
+.frase{margin:0;color:var(--papel);font-size:17px;line-height:1.5}
+.yr b{font:600 14px/1 var(--d);color:var(--papel);white-space:nowrap}
+.yr div{display:grid;grid-template-columns:150px 1fr auto;gap:10px;align-items:center;font-size:13px;color:var(--tinta-s-e)}
 .yr i{display:block;height:18px;border-radius:3px;background:var(--tinta-s-e);opacity:.5;transition:width .5s}
 .yr .g i{background:var(--ambar);opacity:1}
 @media(max-width:900px){.calc{grid-template-columns:1fr}}
@@ -215,6 +218,18 @@ input[type=range]{width:100%;height:44px;accent-color:var(--ambar);background:tr
 .wins b{font-weight:600;font-size:16px}
 .wins span{color:var(--tinta-s);font-size:15.5px;line-height:1.5}
 @media(max-width:420px){.founder{grid-template-columns:96px 1fr;gap:14px}.founder img{width:96px;height:110px}.founder .fn{font-size:19px}}
+.ptab{background:var(--branco);border:1px solid var(--linha);border-radius:14px;overflow:hidden}
+.ptab .ph,.ptab .pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;padding:16px 24px;align-items:center}
+.ptab .ph{background:var(--navy);color:var(--papel);font:500 12px/1.3 var(--m);letter-spacing:.16em;text-transform:uppercase}
+.ptab .pr+.pr{border-top:1px solid var(--linha)}
+.ptab .pr b{font:600 18px/1.3 var(--d)}
+.ptab .pr span{color:var(--tinta-s)}
+@media(max-width:600px){.ptab .ph{display:none}.ptab .pr{grid-template-columns:1fr;gap:4px;padding:16px 18px}.ptab .pr span::before{content:"→ ";color:var(--ambar-txt)}}
+.sol .lb{font:500 11px/1 var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--ambar-txt);margin:0 0 10px}
+.sol h3{margin:0 0 16px}
+.sol .fix{margin:0;padding-top:14px;border-top:1px solid var(--linha);font-weight:500}
+.sol .fix span{display:block;font:500 11px/1 var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--tinta-s);margin-bottom:8px}
+.res .rt{display:block;font:500 12px/1.3 var(--m);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--tinta-s-e);margin-bottom:8px}
 .facts{display:grid;gap:0;border-top:1px solid var(--linha)}
 .facts div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--linha);font-size:16px}
 .facts b{font:500 12px/1.6 var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--ambar-txt)}
@@ -247,6 +262,7 @@ footer a{color:var(--papel)}
 @keyframes pulse{50%{opacity:.35}}
 @keyframes rowin{from{transform:translateX(-10px);background:rgba(232,163,61,.28)}to{transform:none;background:transparent}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.msg{opacity:1;transform:none}}
+.alt-link{display:block;text-align:center;margin-top:12px;font-size:14px;color:inherit;opacity:.8;text-decoration:underline;text-underline-offset:3px}.alt-link:hover{opacity:1}
 </style>
 </head>
 <body>
@@ -254,7 +270,7 @@ footer a{color:var(--papel)}
   <div class="wrap">
     <a class="logo" href="#topo" aria-label="Absolutos DataLab, início"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1741.5 360.0" role="img" aria-hidden="true" focusable="false" xmlns:c2pa="http://c2pa.org/manifest"><circle cx="180.0" cy="180.0" r="180.0" fill="#F5F3EE"/><path transform="translate(94.4 246.3) scale(0.24840)" d="M518 0L408 0L408-161L385-161L385-340Q385-387 362-410Q339-433 291-433L291-433Q266-433 231-432Q196-431 160.5-429.5Q125-428 97-426L97-426L97-544Q120-546 149-548Q178-550 208.5-550.5Q239-551 266-551L266-551Q350-551 405.5-529Q461-507 489.5-460Q518-413 518-337L518-337L518 0ZM233 14L233 14Q174 14 129.5-7Q85-28 60.5-67Q36-106 36-161L36-161Q36-221 65.5-259Q95-297 148.5-316Q202-335 274-335L274-335L400-335L400-252L272-252Q224-252 198.5-228.5Q173-205 173-168L173-168Q173-131 198.5-108Q224-85 272-85L272-85Q301-85 325.5-95.5Q350-106 366.5-131.5Q383-157 385-201L385-201L419-162Q414-105 391.5-66Q369-27 329.5-6.5Q290 14 233 14Z" fill="#0D1530"/><circle cx="274.6" cy="222.9" r="23.4" fill="#E8A33D"/><g transform="translate(440 233) scale(0.15)"><g fill="#F5F3EE"><path transform="translate(0.0 0)" d="M504 0L411 0L411-161L392-161L392-343Q392-393 366-419Q340-445 289-445L289-445Q261-445 227-444Q193-443 161-442Q128-440 103-438L103-438L103-539Q125-541 152-543Q178-544 207-545Q235-546 261-546L261-546Q343-546 397-525Q451-504 478-459Q504-413 504-337L504-337L504 0ZM236 14L236 14Q177 14 133-7Q89-27 65-67Q41-106 41-161L41-161Q41-219 69-257Q96-295 147-314Q198-333 269-333L269-333L404-333L404-256L266-256Q213-256 185-231Q157-205 157-164L157-164Q157-123 185-99Q213-74 266-74L266-74Q297-74 325-86Q353-97 372-124Q390-151 392-200L392-200L422-161Q417-104 395-66Q372-27 333-7Q293 14 236 14Z"/><path transform="translate(546.0 0)" d="M386 18L386 18Q320 18 269-11Q217-40 188-95Q158-150 155-228L155-228L179-228L179 0L86 0L86-730L203-730L203-370L168-305Q171-391 202-447Q232-502 282-529Q332-556 394-556L394-556Q451-556 498-535Q544-514 578-477Q611-439 629-389Q646-339 646-281L646-281L646-261Q646-203 628-153Q610-103 576-65Q541-26 493-4Q445 18 386 18ZM365-83L365-83Q414-83 451-107Q488-131 509-174Q529-216 529-271L529-271Q529-327 508-369Q487-410 451-433Q414-456 365-456L365-456Q321-456 283-436Q245-416 222-379Q199-341 199-288L199-288L199-245Q199-194 223-158Q246-121 284-102Q322-83 365-83Z"/><path transform="translate(1205.0 0)" d="M272 16L272 16Q163 16 103-30Q42-76 39-157L39-157L147-157Q149-127 178-102Q207-77 273-77L273-77Q329-77 361-99Q393-121 393-154L393-154Q393-184 370-202Q346-219 290-225L290-225L237-230Q154-239 106-279Q57-319 57-387L57-387Q57-441 84-478Q111-515 159-535Q206-555 268-555L268-555Q364-555 423-513Q482-470 484-388L484-388L377-388Q375-419 348-440Q321-461 268-461L268-461Q218-461 192-441Q165-421 165-390L165-390Q165-362 185-346Q205-330 250-325L250-325L303-320Q394-310 448-270Q501-229 501-157L501-157Q501-105 472-66Q443-27 392-6Q340 16 272 16Z"/><path transform="translate(1713.0 0)" d="M339 18L339 18Q268 18 214-6Q160-29 123-68Q86-107 67-157Q48-206 48-259L48-259L48-279Q48-332 68-382Q87-432 125-472Q162-511 216-534Q270-557 339-557L339-557Q408-557 462-534Q515-511 553-472Q591-432 611-382Q630-332 630-279L630-279L630-259Q630-206 611-157Q592-107 555-68Q518-29 464-6Q410 18 339 18ZM339-84L339-84Q394-84 433-109Q472-133 493-175Q513-217 513-269L513-269Q513-322 492-364Q471-406 432-431Q393-455 339-455L339-455Q285-455 246-431Q207-406 186-364Q165-322 165-269L165-269Q165-217 186-175Q206-133 245-109Q284-84 339-84Z"/><path transform="translate(2356.0 0)" d="M210 0L92 0L92-730L210-730L210 0ZM210-640L21-640L21-730L210-730L210-640Z"/><path transform="translate(2617.0 0)" d="M276 16L271 16Q176 16 125-46Q74-107 74-227L74-227L74-539L191-539L191-211Q191-155 222-123Q253-90 306-90L306-90Q360-90 395-125Q429-159 429-219L429-219L429-539L546-539L546 0L453 0L453-230L465-230Q465-149 444-95Q422-40 381-12Q339 16 276 16L276 16Z"/><path transform="translate(3216.0 0)" d="M388 6L307 6Q240 6 194-12Q148-30 125-74Q101-118 101-193L101-193L101-696L212-696L212-183Q212-141 235-119Q257-96 298-96L298-96L388-96L388 6ZM388-452L12-452L12-539L388-539L388-452Z"/><path transform="translate(3607.0 0)" d="M339 18L339 18Q268 18 214-6Q160-29 123-68Q86-107 67-157Q48-206 48-259L48-259L48-279Q48-332 68-382Q87-432 125-472Q162-511 216-534Q270-557 339-557L339-557Q408-557 462-534Q515-511 553-472Q591-432 611-382Q630-332 630-279L630-279L630-259Q630-206 611-157Q592-107 555-68Q518-29 464-6Q410 18 339 18ZM339-84L339-84Q394-84 433-109Q472-133 493-175Q513-217 513-269L513-269Q513-322 492-364Q471-406 432-431Q393-455 339-455L339-455Q285-455 246-431Q207-406 186-364Q165-322 165-269L165-269Q165-217 186-175Q206-133 245-109Q284-84 339-84Z"/><path transform="translate(4250.0 0)" d="M272 16L272 16Q163 16 103-30Q42-76 39-157L39-157L147-157Q149-127 178-102Q207-77 273-77L273-77Q329-77 361-99Q393-121 393-154L393-154Q393-184 370-202Q346-219 290-225L290-225L237-230Q154-239 106-279Q57-319 57-387L57-387Q57-441 84-478Q111-515 159-535Q206-555 268-555L268-555Q364-555 423-513Q482-470 484-388L484-388L377-388Q375-419 348-440Q321-461 268-461L268-461Q218-461 192-441Q165-421 165-390L165-390Q165-362 185-346Q205-330 250-325L250-325L303-320Q394-310 448-270Q501-229 501-157L501-157Q501-105 472-66Q443-27 392-6Q340 16 272 16Z"/></g><circle cx="4918.0" cy="-100" r="100" fill="#E8A33D"/><g fill="#E8A33D"><path transform="translate(5068.0 0)" d="M310 18L310 18Q252 18 205-3Q157-24 122-62Q86-100 67-150Q48-200 48-259L48-259L48-278Q48-336 67-387Q85-437 119-475Q153-513 201-535Q248-556 306-556L306-556Q368-556 418-530Q467-503 498-449Q528-394 531-310L531-310L491-365L491-730L608-730L608 0L515 0L515-234L541-234Q538-147 506-91Q473-35 422-9Q371 18 310 18ZM332-83L332-83Q377-83 414-103Q450-123 473-162Q495-200 495-252L495-252L495-295Q495-346 472-382Q449-418 412-437Q375-456 331-456L331-456Q282-456 245-433Q207-409 186-367Q165-325 165-269L165-269Q165-212 187-170Q208-128 246-106Q284-83 332-83Z"/><path transform="translate(5727.0 0)" d="M504 0L411 0L411-161L392-161L392-343Q392-393 366-419Q340-445 289-445L289-445Q261-445 227-444Q193-443 161-442Q128-440 103-438L103-438L103-539Q125-541 152-543Q178-544 207-545Q235-546 261-546L261-546Q343-546 397-525Q451-504 478-459Q504-413 504-337L504-337L504 0ZM236 14L236 14Q177 14 133-7Q89-27 65-67Q41-106 41-161L41-161Q41-219 69-257Q96-295 147-314Q198-333 269-333L269-333L404-333L404-256L266-256Q213-256 185-231Q157-205 157-164L157-164Q157-123 185-99Q213-74 266-74L266-74Q297-74 325-86Q353-97 372-124Q390-151 392-200L392-200L422-161Q417-104 395-66Q372-27 333-7Q293 14 236 14Z"/><path transform="translate(6273.0 0)" d="M388 6L307 6Q240 6 194-12Q148-30 125-74Q101-118 101-193L101-193L101-696L212-696L212-183Q212-141 235-119Q257-96 298-96L298-96L388-96L388 6ZM388-452L12-452L12-539L388-539L388-452Z"/><path transform="translate(6665.0 0)" d="M504 0L411 0L411-161L392-161L392-343Q392-393 366-419Q340-445 289-445L289-445Q261-445 227-444Q193-443 161-442Q128-440 103-438L103-438L103-539Q125-541 152-543Q178-544 207-545Q235-546 261-546L261-546Q343-546 397-525Q451-504 478-459Q504-413 504-337L504-337L504 0ZM236 14L236 14Q177 14 133-7Q89-27 65-67Q41-106 41-161L41-161Q41-219 69-257Q96-295 147-314Q198-333 269-333L269-333L404-333L404-256L266-256Q213-256 185-231Q157-205 157-164L157-164Q157-123 185-99Q213-74 266-74L266-74Q297-74 325-86Q353-97 372-124Q390-151 392-200L392-200L422-161Q417-104 395-66Q372-27 333-7Q293 14 236 14Z"/><path transform="translate(7211.0 0)" d="M210 0L92 0L92-730L210-730L210 0ZM210-640L21-640L21-730L210-730L210-640Z"/><path transform="translate(7472.0 0)" d="M504 0L411 0L411-161L392-161L392-343Q392-393 366-419Q340-445 289-445L289-445Q261-445 227-444Q193-443 161-442Q128-440 103-438L103-438L103-539Q125-541 152-543Q178-544 207-545Q235-546 261-546L261-546Q343-546 397-525Q451-504 478-459Q504-413 504-337L504-337L504 0ZM236 14L236 14Q177 14 133-7Q89-27 65-67Q41-106 41-161L41-161Q41-219 69-257Q96-295 147-314Q198-333 269-333L269-333L404-333L404-256L266-256Q213-256 185-231Q157-205 157-164L157-164Q157-123 185-99Q213-74 266-74L266-74Q297-74 325-86Q353-97 372-124Q390-151 392-200L392-200L422-161Q417-104 395-66Q372-27 333-7Q293 14 236 14Z"/><path transform="translate(8018.0 0)" d="M386 18L386 18Q320 18 269-11Q217-40 188-95Q158-150 155-228L155-228L179-228L179 0L86 0L86-730L203-730L203-370L168-305Q171-391 202-447Q232-502 282-529Q332-556 394-556L394-556Q451-556 498-535Q544-514 578-477Q611-439 629-389Q646-339 646-281L646-281L646-261Q646-203 628-153Q610-103 576-65Q541-26 493-4Q445 18 386 18ZM365-83L365-83Q414-83 451-107Q488-131 509-174Q529-216 529-271L529-271Q529-327 508-369Q487-410 451-433Q414-456 365-456L365-456Q321-456 283-436Q245-416 222-379Q199-341 199-288L199-288L199-245Q199-194 223-158Q246-121 284-102Q322-83 365-83Z"/></g></g></svg></a>
     <nav aria-label="Seções">
-      <a href="#demos">Veja funcionando</a><a href="#retorno">Calcule o retorno</a><a href="#pacotes">Pacotes</a><a href="#metodo">Método</a><a href="#duvidas">Dúvidas</a>
+      <a href="#demos">Veja funcionando</a><a href="#retorno">Calcule a perda</a><a href="#pacotes">Pacotes</a><a href="#metodo">Método</a><a href="#duvidas">Dúvidas</a>
     </nav>
     <a class="btn btn-zap" data-zap="geral" href="#"><svg class="zap-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Falar no WhatsApp</span></a>
   </div>
@@ -269,7 +285,7 @@ footer a{color:var(--papel)}
       <p class="sub">Automações, painéis e apps sob medida, feitos a partir das planilhas, notas e sistemas que você já tem. Sem trocar de sistema. E com o retorno calculado antes de você decidir.</p>
       <div class="ctas">
         <a class="btn btn-zap" data-zap="diagnostico" href="#"><svg class="zap-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Quero um diagnóstico</a>
-        <a class="btn btn-line" href="#retorno">Calcular meu retorno</a>
+        <a class="btn btn-line" href="#retorno">Calcular quanto perco</a>
       </div>
       <ul class="chips" aria-label="Palavras-chave">
         <li>Automação com IA</li><li>Painéis Power BI</li><li>Apps sob medida</li><li>Previsão de demanda</li><li>Se paga em meses</li>
@@ -309,6 +325,22 @@ footer a{color:var(--papel)}
       <article class="card reveal"><div class="big">19 h <em>/mês</em></div><h3>Horas digitando</h3><p class="muted">Alguém passa o mês copiando notas para a planilha.</p></article>
     </div>
     <p class="small muted" style="margin-top:16px">Caso ilustrativo: empresa de serviços com 8 pessoas, 6 meses de documentos (empresa e valores fictícios).</p>
+  </div>
+</section>
+
+<section class="band" id="situacoes" aria-labelledby="h-sit" style="padding-top:0">
+  <div class="wrap">
+    <p class="rot">Problemas comuns e como resolvemos</p>
+    <h2 id="h-sit" class="reveal">O problema parece pequeno. O custo se repete todo mês.</h2>
+    <p class="sub" style="margin-top:14px">Para pequenas e médias empresas, de 5 a 200 funcionários. Principalmente as que estão passando o comando para uma nova geração, que quer saber de onde vem cada custo.</p>
+    <div class="ptab reveal" role="table" aria-label="Problemas e como resolvemos" style="margin-top:28px">
+      <div class="ph" role="row"><span role="columnheader">Problema</span><span role="columnheader">Como resolvemos</span></div>
+      <div class="pr" role="row"><b role="cell">Pedidos fora do horário</b><span role="cell">Automatize os pedidos e encaminhe as demandas.</span></div>
+      <div class="pr" role="row"><b role="cell">Serviço feito duas vezes</b><span role="cell">Entenda o custo do retrabalho e corte a causa.</span></div>
+      <div class="pr" role="row"><b role="cell">Pendências e prazos esquecidos</b><span role="cell">Receba avisos antes do prazo e evite atrasos.</span></div>
+      <div class="pr" role="row"><b role="cell">Histórico de vendas parado</b><span role="cell">Transforme os dados em novas vendas.</span></div>
+    </div>
+    <p class="small muted" style="margin-top:16px">Situações comuns em pequenas e médias empresas.</p>
   </div>
 </section>
 
@@ -400,30 +432,28 @@ footer a{color:var(--papel)}
 
 <section class="band dark grid-dots" id="retorno" aria-labelledby="h-roi">
   <div class="wrap">
-    <p class="rot">Calcule o retorno</p>
-    <h2 id="h-roi">Em quanto tempo o projeto se paga na sua empresa<span class="dot" aria-hidden="true"></span></h2>
-    <p class="sub" style="margin-top:14px">Mexa nos números. A conta usa as mesmas premissas das nossas propostas e é conservadora de propósito.</p>
+    <p class="rot">Calcule a perda</p>
+    <h2 id="h-roi">Quanto a sua empresa perde todo mês<span class="dot" aria-hidden="true"></span></h2>
+    <p class="sub" style="margin-top:14px">Mexa nos números e veja o tamanho do problema. É desse valor que sai o pagamento do projeto.</p>
     <div class="calc">
       <div class="inputs">
-        <div class="field"><label for="iPes">Pessoas na empresa <output id="oPes" for="iPes"></output></label><input id="iPes" type="range" min="2" max="80" step="1" value="8"><small id="sPac"></small></div>
-        <div class="field"><label for="iHrs">Horas por semana em tarefas repetitivas <output id="oHrs" for="iHrs"></output></label><input id="iHrs" type="range" min="2" max="60" step="1" value="10"><small>Somando a equipe: digitar, conferir, copiar, cobrar, montar relatório.</small></div>
+        <div class="field"><label for="iPes">Pessoas que fazem tarefas repetitivas <output id="oPes" for="iPes"></output></label><input id="iPes" type="range" min="1" max="200" step="1" value="3"><small>Quem digita, confere, copia planilha, cobra cliente ou monta relatório.</small></div>
+        <div class="field"><label for="iHrs">Horas por semana, por pessoa <output id="oHrs" for="iHrs"></output></label><input id="iHrs" type="range" min="1" max="40" step="1" value="5"><small>Tempo médio que cada uma gasta nessas tarefas.</small></div>
         <div class="field"><label for="iCus">Custo da hora de quem faz <output id="oCus" for="iCus"></output></label><input id="iCus" type="range" min="20" max="120" step="5" value="30"><small>Salário com encargos dividido pelas horas do mês.</small></div>
         <div class="field"><label for="iFat">Faturamento mensal <output id="oFat" for="iFat"></output></label><input id="iFat" type="range" min="20000" max="1500000" step="10000" value="120000"></div>
-        <div class="field"><label for="iAtr">Quanto do faturamento atrasa ou se perde <output id="oAtr" for="iAtr"></output></label><input id="iAtr" type="range" min="0" max="15" step="0.5" value="3"><small>Atrasos, multas, perdas de estoque, assinaturas sem uso.</small></div>
+        <div class="field"><label for="iAtr">Perda de faturamento <output id="oAtr" for="iAtr"></output></label><input id="iAtr" type="range" min="0" max="15" step="0.5" value="3"><small>Em % do faturamento mensal: o que se perde com multas e juros de contas pagas com atraso, clientes que não pagam, estoque perdido, assinaturas sem uso.</small></div>
       </div>
       <div class="result" aria-live="polite">
-        <p class="rot" style="margin:0">Se paga em</p>
-        <div class="payback" id="rPay">0<span>meses</span></div>
-        <div class="split">
-          <div><strong id="rMes">R$ 0</strong><span>de ganho por mês</span></div>
-          <div><strong id="rSal">R$ 0</strong><span>de saldo no 1º ano</span></div>
-        </div>
+        <p class="rot" style="margin:0">Sua empresa perde cerca de</p>
+        <div class="payback" id="rMes">R$ 0<span>por mês</span></div>
+        <p class="frase" id="rFrase"></p>
         <div class="yr">
-          <div><span>Investimento 1º ano</span><i id="bInv"></i></div>
-          <div class="g"><span>Ganho 1º ano</span><i id="bGan"></i></div>
+          <div><span>Horas em tarefas repetitivas</span><i id="bHrs"></i><b id="vHrs"></b></div>
+          <div class="g"><span>Perda de faturamento</span><i id="bPer"></i><b id="vPer"></b></div>
         </div>
-        <p class="note" id="rNote"></p>
-        <a class="btn btn-zap" id="zapCalc" href="#"><svg class="zap-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Enviar meus números e pedir o diagnóstico</a>
+        <p class="note">O custo do projeto se paga com parte desse valor. No diagnóstico, calculamos com os seus documentos quanto dá para recuperar e o investimento de cada etapa.</p>
+        <a class="btn btn-zap" id="zapCalc" href="#"><svg class="zap-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Agendar o diagnóstico com meus números</a>
+        <a class="alt-link" id="zapConversa" href="#">Prefiro só marcar uma conversa</a>
       </div>
     </div>
   </div>
@@ -436,9 +466,9 @@ footer a{color:var(--papel)}
     <p class="sub" style="margin-top:14px">O projeto se paga com a economia que ele mesmo gera. Depois disso, o que sobra vira lucro todo mês.</p>
     <p class="price" style="margin-top:18px;white-space:normal;font-size:clamp(22px,3vw,28px)">Mensalidade a partir de <span style="white-space:nowrap">R$ 320</span><small>Implantação sob medida, definida no diagnóstico. Licenças e leitura com IA incluídas.</small></p>
     <div class="pk">
-      <article class="card reveal"><p class="rot" style="margin:0">Até 10 pessoas</p><h3>Essencial</h3>        <ul><li>Notas e contas em PDF lidas sozinhas</li><li>Painel em modelo pronto</li><li>Alertas de vencimento e cobrança</li><li>Relatório mensal com recomendações</li></ul></article>
-      <article class="card feat reveal"><p class="rot" style="margin:0">10 a 30 pessoas</p><h3>Profissional</h3>        <ul><li>Até 3 fontes: PDFs, ERP e planilhas</li><li>Painel adaptado à sua empresa</li><li>Automações de rotina e cobrança</li><li>Reunião mensal de resultados</li><li>Treino para até 10 pessoas</li></ul></article>
-      <article class="card reveal"><p class="rot" style="margin:0">30+ pessoas ou vários sistemas</p><h3>Avançado</h3>        <ul><li>4 ou mais sistemas integrados</li><li>Painel e apps sob medida</li><li>Previsão de demanda e estoque</li><li>Documentos escaneados, com IA</li><li>Reunião quinzenal</li></ul></article>
+      <article class="card reveal"><p class="rot" style="margin:0">Para começar</p><h3>Essencial</h3>        <ul><li>Notas e contas em PDF lidas sozinhas</li><li>Painel em modelo pronto</li><li>Alertas de vencimento e cobrança</li><li>Relatório mensal com recomendações</li></ul></article>
+      <article class="card feat reveal"><p class="rot" style="margin:0">Para integrar</p><h3>Profissional</h3>        <ul><li>Até 3 fontes: PDFs, ERP e planilhas</li><li>Painel adaptado à sua empresa</li><li>Automações de rotina e cobrança</li><li>Reunião mensal de resultados</li><li>Treino para até 10 pessoas</li></ul></article>
+      <article class="card reveal"><p class="rot" style="margin:0">Para escalar</p><h3>Avançado</h3>        <ul><li>4 ou mais sistemas integrados</li><li>Painel e apps sob medida</li><li>Previsão de demanda e estoque</li><li>Documentos escaneados, com IA</li><li>Reunião quinzenal</li></ul></article>
     </div>
     <h3 style="margin-top:56px" class="reveal">Contratar ou terceirizar: o custo do primeiro ano</h3>
     <div class="cmp" role="list">
@@ -455,12 +485,12 @@ footer a{color:var(--papel)}
     <p class="rot">Resultados de projetos reais</p>
     <h2 id="h-res">Número, não adjetivo</h2>
     <div class="res">
-      <div><strong class="am">−12,4%</strong><span>custo com consumíveis · mobilidade urbana</span></div>
-      <div><strong>−14%</strong><span>custo de estoque · indústria</span></div>
-      <div><strong>+16%</strong><span>eficiência da produção · indústria</span></div>
-      <div><strong>+32%</strong><span>conversão de publicidade · mídia</span></div>
+      <div><em class="rt">Redução de custo</em><strong class="am">−12,4%</strong><span>no custo de manutenção no metrô de SP</span></div>
+      <div><em class="rt">Estoque mais enxuto</em><strong>−14%</strong><span>no custo de estoque na indústria</span></div>
+      <div><em class="rt">Produção mais eficiente</em><strong>+16%</strong><span>de eficiência na produção industrial</span></div>
+      <div><em class="rt">Mais vendas</em><strong>+32%</strong><span>na venda de anúncios em canais de TV digital</span></div>
     </div>
-    <p class="note" style="margin-top:20px">Projetos de que nossa equipe participou. Clientes citados só pelo setor.</p>
+    <p class="note" style="margin-top:20px">Projetos de que o fundador participou.</p>
   </div>
 </section>
 
@@ -521,7 +551,8 @@ footer a{color:var(--papel)}
   <div class="wrap" style="max-width:860px">
     <p class="rot">Dúvidas</p>
     <h2 id="h-faq" class="reveal" style="margin-bottom:16px">Perguntas que todo dono faz</h2>
-    <details><summary>Preciso trocar de sistema ou de contador?</summary><p>Não. A gente trabalha a partir do que você já usa: planilhas, ERP, notas em PDF, Microsoft 365 ou Google. A automação se encaixa na rotina, não o contrário.</p></details>
+    <details><summary>Preciso trocar meus sistemas ou ferramentas de atendimento e marketing?</summary><p>Não. A gente trabalha a partir do que você já usa: planilhas, ERP, notas em PDF, WhatsApp, e-mail, redes sociais, Microsoft 365 ou Google. A automação se encaixa na rotina, não o contrário.</p></details>
+    <details><summary>Será que serve para a minha empresa?</summary><p>Atendemos pequenas e médias empresas, de 5 a 200 funcionários. Se alguém da equipe perde horas por semana com planilha, cobrança, agendamento ou relatório, já vale a conversa de diagnóstico.</p></details>
     <details><summary>Quanto tempo até ver resultado?</summary><p>Depois do diagnóstico, o primeiro painel ou automação costuma rodar em cerca de 2 semanas.</p></details>
     <details><summary>Meus dados estão bagunçados. Dá para começar assim?</summary><p>Dá, e é o caso mais comum. Organizar é o primeiro nível do método. A gente começa pelo que dá mais retorno e arruma o resto aos poucos.</p></details>
     <details><summary>Como fica a segurança dos meus dados?</summary><p>Os dados ficam no seu ambiente (Microsoft 365, Google ou a nuvem que você escolher), com acesso só para quem você autorizar. Exemplos públicos usam sempre dados fictícios.</p></details>
@@ -558,7 +589,7 @@ footer a{color:var(--papel)}
 </footer>
 
 <div class="mbar">
-  <a class="btn btn-line" style="color:var(--papel)" href="#retorno">Calcular retorno</a>
+  <a class="btn btn-line" style="color:var(--papel)" href="#retorno">Calcular perda</a>
   <a class="btn btn-zap" data-zap="geral" href="#"><svg class="zap-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</a>
 </div>
 
@@ -633,26 +664,20 @@ function runApp(){appT.forEach(clearTimeout);appT=[];const fr=document.getElemen
 
 /* calculator */
 const $=id=>document.getElementById(id);
-const PK=[{n:'Essencial',max:10,imp:2400,men:320},{n:'Profissional',max:30,imp:4300,men:720},{n:'Avançado',max:1e9,imp:8000,men:1200}];
 function calc(){
  const p=+$('iPes').value,h=+$('iHrs').value,c=+$('iCus').value,f=+$('iFat').value,a=+$('iAtr').value;
- $('oPes').textContent=p;$('oHrs').textContent=h+' h';$('oCus').textContent=brl(c);$('oFat').textContent=brl(f);$('oAtr').textContent=a.toLocaleString('pt-BR')+'%';
- const pk=PK.find(x=>p<=x.max);$('sPac').textContent='Pacote indicado: '+pk.n;
- const tempo=h*4.33*0.5*c;
- const perda=f*(a/100)*0.3;
- const ganho=tempo+perda;
- const liq=ganho-pk.men;
- const ano=ganho*12,inv=pk.imp+pk.men*12,saldo=ano-inv;
- const pay=liq>0?pk.imp/liq:Infinity;
- $('rPay').firstChild.nodeValue=isFinite(pay)&&pay<=36?(pay<1?'<1':pay.toLocaleString('pt-BR',{maximumFractionDigits:1})):'>36';
- $('rMes').textContent=brl(ganho);$('rSal').textContent=(saldo<0?'−':'+')+brl(Math.abs(saldo)).replace('R$ ','R$ ');
- const mx=Math.max(ano,inv);$('bInv').style.width=(inv/mx*100)+'%';$('bGan').style.width=(ano/mx*100)+'%';
- $('rNote').textContent='Premissas: metade das horas repetitivas automatizada e 30% das perdas recuperadas, contra um investimento de referência do pacote '+pk.n+'. Estimativa ilustrativa; o diagnóstico refaz a conta com os seus documentos.';
- $('zapCalc').href=zap('Olá! Fiz a conta no site: '+p+' pessoas, '+h+' h/semana em tarefas repetitivas, faturamento de '+brl(f)+'/mês. Deu retorno em '+$('rPay').firstChild.nodeValue+' meses. Quero o diagnóstico com os meus números.');
+ $('oPes').textContent=p;$('oHrs').textContent=h+' h';$('oCus').textContent=brl(c);$('oFat').textContent=brl(f);$('oAtr').textContent=a.toLocaleString('pt-BR')+'% · '+brl(f*a/100);
+ const tempo=p*h*4.33*c, perda=f*(a/100), total=tempo+perda;
+ $('rMes').firstChild.nodeValue=brl(total);
+ $('rFrase').textContent='Com '+p+(p>1?' pessoas gastando ':' pessoa gastando ')+h+'h por semana em tarefas repetitivas e com perda de '+a.toLocaleString('pt-BR')+'% de faturamento, são cerca de '+brl(total*12)+' por ano.';
+ const mx=Math.max(tempo,perda,1);$('bHrs').style.width=(tempo/mx*100)+'%';$('bPer').style.width=(perda/mx*100)+'%';
+ $('vHrs').textContent=brl(tempo);$('vPer').textContent=brl(perda);
+ $('zapCalc').href=zap('Olá! Fiz a conta no site: '+p+' pessoa(s) com '+h+' h/semana cada em tarefas repetitivas, faturamento de '+brl(f)+'/mês e '+a.toLocaleString('pt-BR')+'% de perda. Deu cerca de '+brl(total)+' por mês. Quero agendar o diagnóstico sem custo.');
+ $('zapConversa').href=zap('Olá! Vi o site da Absolutos DataLab e quero marcar uma conversa sobre o diagnóstico sem custo.');$('zapConversa').target='_blank';$('zapConversa').rel='noopener';
  $('zapCalc').target='_blank';$('zapCalc').rel='noopener';
- try{localStorage.setItem('abs-calc',JSON.stringify({p,h,c,f,a}))}catch(e){}
+ try{localStorage.setItem('abs-calc2',JSON.stringify({p,h,c,f,a}))}catch(e){}
 }
-try{const s=JSON.parse(localStorage.getItem('abs-calc')||'null');if(s){$('iPes').value=s.p;$('iHrs').value=s.h;$('iCus').value=s.c;$('iFat').value=s.f;$('iAtr').value=s.a}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('abs-calc2')||'null');if(s){$('iPes').value=s.p;$('iHrs').value=s.h;$('iCus').value=s.c;$('iFat').value=s.f;$('iAtr').value=s.a}}catch(e){}
 ['iPes','iHrs','iCus','iFat','iAtr'].forEach(id=>$(id).addEventListener('input',calc));calc();
 
 /* reveal + method steps */
