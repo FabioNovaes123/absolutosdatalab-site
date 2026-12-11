@@ -37,6 +37,7 @@ h2{font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.2em;text-transform:
 .res div{border-top:1px solid var(--linha);padding-top:10px}
 .res strong{display:block;font:600 26px/1.1 "Sora",sans-serif;font-variant-numeric:tabular-nums}
 .res span{font-size:13px;color:var(--suave)}
+.res em{display:block;font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ambar);margin-bottom:4px}
 footer{text-align:center;font-size:13px;color:var(--suave)}
 @media(prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
 </style>
@@ -49,19 +50,19 @@ footer{text-align:center;font-size:13px;color:var(--suave)}
     <p class="who">Absolutos DataLab · Fábio Novaes<br>Automações, painéis e apps para PMEs</p>
   </header>
   <nav aria-label="Links">
-    <a class="btn zap" data-zap href="#"><span>Conversa de diagnóstico grátis<small>30 minutos pelo WhatsApp</small></span><span aria-hidden="true">→</span></a>
-    <a class="btn" href="https://absolutosdatalab.com/#retorno"><span>Calcule em quanto tempo se paga<small>Calculadora de retorno em 1 minuto</small></span><span aria-hidden="true">→</span></a>
+    <a class="btn zap" data-zap href="#"><span>Agende seu diagnóstico sem custo<small>Marque um horário pelo WhatsApp</small></span><span aria-hidden="true">→</span></a>
+    <a class="btn" href="https://absolutosdatalab.com/#retorno"><span>Calcule quanto sua empresa perde<small>Leva 1 minuto</small></span><span aria-hidden="true">→</span></a>
     <a class="btn" href="https://absolutosdatalab.com/#demos"><span>Veja as automações funcionando<small>Documentos, cobrança, painel e app</small></span><span aria-hidden="true">→</span></a>
     <a class="btn" href="https://absolutosdatalab.com/#pacotes"><span>Projetos que se pagam com a economia<small>Mensalidade a partir de R$ 320</small></span><span aria-hidden="true">→</span></a>
     <a class="btn" href="https://absolutosdatalab.com/indique/"><span>Conhece alguém que decide no escuro?<small>Veja como me indicar</small></span><span aria-hidden="true">→</span></a>
   </nav>
   <section aria-labelledby="h-r">
-    <h2 id="h-r">Resultados de projetos reais</h2>
+    <h2 id="h-r">Resultados de projetos do fundador</h2>
     <div class="res">
-      <div><strong>−12,4%</strong><span>consumíveis · mobilidade urbana</span></div>
-      <div><strong>−14%</strong><span>custo de estoque · indústria</span></div>
-      <div><strong>+16%</strong><span>eficiência · indústria</span></div>
-      <div><strong>+32%</strong><span>conversão · mídia</span></div>
+      <div><em>Redução de custo</em><strong>−12,4%</strong><span>no custo de manutenção no metrô de SP</span></div>
+      <div><em>Estoque enxuto</em><strong>−14%</strong><span>no custo de estoque na indústria</span></div>
+      <div><em>Produção eficiente</em><strong>+16%</strong><span>de eficiência na produção industrial</span></div>
+      <div><em>Mais vendas</em><strong>+32%</strong><span>na venda de anúncios em canais de TV</span></div>
     </div>
   </section>
   <footer>absolutosdatalab.com</footer>
@@ -69,7 +70,7 @@ footer{text-align:center;font-size:13px;color:var(--suave)}
 <script>
 {
 let o='instagram';try{o=new URLSearchParams(location.search).get('origem')||o}catch(e){}
-const t='Olá! Vim pelo '+o+' e quero a conversa de diagnóstico de 30 minutos.';
+const t='Olá! Vim pelo '+o+' e quero agendar o diagnóstico sem custo.';
 document.querySelectorAll('[data-zap]').forEach(a=>{a.href='https://wa.me/5511981535822?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener'});
 document.querySelectorAll('a[href^="https://absolutosdatalab.com"]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('origem',o);a.href=u.toString()});
 }
