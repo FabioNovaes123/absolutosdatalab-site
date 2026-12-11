@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Assinatura de e-mail · Absolutos DataLab</title>
+<style>body{margin:0;background:#F5F3EE;color:#0D1530;font:16px/1.55 Arial,Helvetica,sans-serif}.w{max-width:720px;margin:0 auto;padding:40px 20px}
+h1{font-size:26px;margin:0 0 6px}.box{background:#fff;border:1px solid #DDD8CC;border-radius:12px;padding:28px;margin:22px 0}
+button{font:bold 16px Arial;min-height:48px;padding:0 22px;border-radius:10px;border:0;background:#0D1530;color:#F5F3EE;cursor:pointer}
+#msg{margin-left:12px;color:#1FA855;font-weight:bold}ol{padding-left:20px}li{margin:6px 0}</style></head><body><div class="w">
+<h1>Assinatura de e-mail</h1><p style="color:#4A4F5C;margin:0">Clique em copiar e cole no Outlook.</p>
+<div class="box" id="sig"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#0D1530">
+<tr>
+<td style="padding:0 14px 0 0;vertical-align:middle"><a href="https://absolutosdatalab.com/?origem=assinatura" style="text-decoration:none"><img src="https://absolutosdatalab.com/assinatura/simbolo-144.png" width="64" height="64" alt="Absolutos DataLab" style="display:block;border:0;width:64px;height:64px"></a></td>
+<td style="padding:0 0 0 14px;border-left:2px solid #E8A33D;vertical-align:middle">
+<div style="font-size:16px;line-height:20px;font-weight:bold;color:#0D1530">Fábio Novaes</div>
+<div style="font-size:13px;line-height:18px;color:#4A4F5C">Fundador · Absolutos DataLab</div>
+<div style="font-size:12px;line-height:18px;color:#8A5216;font-weight:bold;padding-top:2px">Menos tarefa. Mais decisão.</div>
+<div style="font-size:13px;line-height:20px;padding-top:4px"><a href="https://absolutosdatalab.com/?origem=assinatura" style="color:#0D1530;font-weight:bold;text-decoration:none">absolutosdatalab.com</a><span style="color:#E8A33D"> &nbsp;•&nbsp; </span><a href="https://wa.me/5511981535822" style="color:#1FA855;font-weight:bold;text-decoration:none">WhatsApp</a></div>
+</td></tr></table></div>
+<button id="copy" type="button">Copiar assinatura</button><span id="msg" role="status"></span>
+<h2 style="font-size:18px;margin-top:34px">Como colar no Outlook</h2>
+<ol><li>No Outlook, abra <b>Configurações → Contas → Assinaturas</b>.</li><li>Clique em <b>+ Nova assinatura</b> e dê o nome <b>Absolutos</b>.</li><li>Clique na caixa de texto e cole (<b>Ctrl+V</b>).</li><li>Em <b>Selecionar assinaturas padrão</b>, escolha <b>Absolutos</b> para mensagens novas e respostas.</li><li>Clique em <b>Salvar</b>.</li></ol>
+</div>
+<script>document.getElementById('copy').onclick=async()=>{const h=document.getElementById('sig').innerHTML,t=document.getElementById('sig').innerText,m=document.getElementById('msg');
+try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([t],{type:'text/plain'})})]);m.textContent='Copiada. Agora cole no Outlook.'}
+catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('sig'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');m.textContent='Copiada. Agora cole no Outlook.'}}</script>
+</body></html>
