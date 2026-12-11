@@ -67,7 +67,8 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "IBM Plex Sans",sans-serif;pa
     <div>
       <h2>Cliente ideal</h2>
       <ul>
-        <li>Empresas de 5 a 50 pessoas: serviços, indústria, distribuição, clínicas, cozinhas industriais</li>
+        <li>Empresas de 5 a 200 funcionários: serviços, indústria, distribuição, clínicas, manutenção e assistência técnica, segurança do trabalho</li>
+        <li>Empresas em sucessão: filho, sobrinho ou genro assumindo e querendo saber de onde vem cada custo</li>
         <li>Dono que decide "no feeling" ou espera o contador para saber se teve lucro</li>
         <li>Equipe administrativa que passa horas copiando notas e montando relatório</li>
         <li>Mais de uma unidade, loja ou operação e nenhuma visão única</li>
@@ -83,10 +84,34 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "IBM Plex Sans",sans-serif;pa
       <li><span class="q">"Tem cliente atrasado e ninguém cobra."</span></li>
       <li><span class="q">"Passo o fim do mês montando planilha."</span></li>
       <li><span class="q">"Quero usar IA, mas não sei por onde começar."</span></li>
+      <li><span class="q">"Minha equipe passa o dia repassando pedido."</span></li>
+      <li><span class="q">"Tem serviço que a gente faz duas vezes."</span></li>
+      <li><span class="q">"Não sei por que estou pagando isso."</span></li>
+      <li><span class="q">"Sempre descubro a pendência em cima do prazo."</span></li>
     </ul>
   </section>
+  <section>
+    <h2>Quem é um bom contato para mim</h2>
+    <p style="color:var(--suave);margin:0 0 12px">Quem chega ao dono da empresa antes de mim e conhece a rotina dele:</p>
+    <ul>
+      <li>Contadores e escritórios de contabilidade</li>
+      <li>Segurança do trabalho e saúde ocupacional</li>
+      <li>TI, data center e suporte a empresas</li>
+      <li>Consultores de RH, advogados trabalhistas e empresariais</li>
+      <li>Empresas de manutenção, facilities e assistência técnica</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Apresentação curta para encaminhar</h2>
+    <p style="color:var(--suave);margin:0 0 14px">Uma página em PDF com o que a Absolutos faz. Ideal para indicar a alguém que ainda não conhece: você encaminha e não precisa explicar nada.</p>
+    <div class="acts" style="display:flex;flex-wrap:wrap;gap:10px">
+      <a class="btn zap" href="https://wa.me/?text=Oi!%20Te%20encaminho%20a%20apresenta%C3%A7%C3%A3o%20da%20Absolutos%20DataLab%2C%20parceira%20aqui%20do%20BNI.%20Eles%20criam%20automa%C3%A7%C3%B5es%20e%20pain%C3%A9is%20sob%20medida%20e%20calculam%20o%20retorno%20antes%20de%20come%C3%A7ar%3A%20https%3A%2F%2Fabsolutosdatalab.com%2Fapresentacao%2F">Encaminhar pelo WhatsApp</a>
+      <a class="btn line" href="/apresentacao/">Ver a apresentação</a>
+      <a class="btn line" href="/apresentacao/absolutos-datalab-apresentacao.pdf" download>Baixar o PDF</a>
+    </div>
+  </section>
   <section aria-labelledby="h-msg">
-    <h2 id="h-msg">Monte a apresentação</h2>
+    <h2 id="h-msg">Monte a mensagem de indicação</h2>
     <p style="color:var(--suave);margin:0 0 16px">Preencha os campos e a mensagem fica pronta para enviar ao seu contato.</p>
     <form id="f" class="form" novalidate>
       <div class="fld"><label for="fNome">Nome do seu contato</label><input id="fNome" autocomplete="off" placeholder="Ex.: Carla" required><span class="err" id="eNome"></span></div>
@@ -99,6 +124,10 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "IBM Plex Sans",sans-serif;pa
           <option>tem cliente atrasado e ninguém cobra</option>
           <option>passa o fim do mês montando planilha</option>
           <option>quer usar IA e não sabe por onde começar</option>
+          <option>a equipe passa o dia repassando pedido</option>
+          <option>tem serviço que é feito duas vezes</option>
+          <option>não sabe por que está pagando certos custos</option>
+          <option>sempre descobre a pendência em cima do prazo</option>
           <option value="outro">Outra coisa (escrever)</option>
         </select><span class="err" id="eProb"></span></div>
       <div class="fld" id="wOutro" hidden><label for="fOutro">Escreva com as palavras dele</label><input id="fOutro" autocomplete="off" placeholder="Ex.: perde vendas por falta de produto"></div>
